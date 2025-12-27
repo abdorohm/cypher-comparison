@@ -1,0 +1,1318 @@
+id_gare,id_ligne,stop_name
+IDFM:monomodalStopPlace:47115,IDFM:C01727,Saint-Martin d'Étampes
+IDFM:monomodalStopPlace:43080,IDFM:C01727,Étampes
+IDFM:monomodalStopPlace:43081,IDFM:C01727,Étréchy
+IDFM:monomodalStopPlace:47927,IDFM:C01727,Gare de Chamarande
+IDFM:monomodalStopPlace:43149,IDFM:C01727,Lardy
+IDFM:monomodalStopPlace:47905,IDFM:C01727,Bouray
+IDFM:monomodalStopPlace:43159,IDFM:C01727,Marolles-en-Hurepoix
+IDFM:monomodalStopPlace:43098,IDFM:C01727,Brétigny
+IDFM:monomodalStopPlace:45739,IDFM:C01727,Juvisy
+IDFM:monomodalStopPlace:45301,IDFM:C01727,Bibliothèque François Mitterrand
+IDFM:monomodalStopPlace:43072,IDFM:C01727,Gare d'Austerlitz
+IDFM:monomodalStopPlace:44877,IDFM:C01727,Saint-Michel Notre-Dame
+IDFM:monomodalStopPlace:45705,IDFM:C01727,Musée d'Orsay
+IDFM:monomodalStopPlace:470540,IDFM:C01727,Invalides
+IDFM:monomodalStopPlace:415091,IDFM:C01727,Pont de l'Alma
+IDFM:monomodalStopPlace:58757,IDFM:C01727,Champ de Mars Tour Eiffel
+IDFM:monomodalStopPlace:45346,IDFM:C01727,Javel
+IDFM:monomodalStopPlace:58798,IDFM:C01727,Pont du Garigliano - Hôpital Européen G. Pompidou
+IDFM:monomodalStopPlace:462357,IDFM:C01727,Issy - Val de Seine
+IDFM:monomodalStopPlace:43163,IDFM:C01727,Meudon Val Fleury
+IDFM:monomodalStopPlace:47883,IDFM:C01727,Chaville - Vélizy
+IDFM:monomodalStopPlace:462388,IDFM:C01727,Viroflay Rive Gauche
+IDFM:monomodalStopPlace:43183,IDFM:C01727,Porchefontaine
+IDFM:monomodalStopPlace:43220,IDFM:C01727,Versailles Château Rive Gauche
+IDFM:monomodalStopPlace:473364,IDFM:C01743,Aéroport Charles de Gaulle 2 (Terminal 2)
+IDFM:monomodalStopPlace:462398,IDFM:C01743,Aéroport CDG 1 (Terminal 3) - RER
+IDFM:monomodalStopPlace:43071,IDFM:C01743,Aulnay-sous-Bois
+IDFM:monomodalStopPlace:462394,IDFM:C01743,Gare du Nord
+IDFM:monomodalStopPlace:45102,IDFM:C01743,Châtelet les Halles
+IDFM:monomodalStopPlace:44877,IDFM:C01743,Saint-Michel Notre-Dame
+IDFM:monomodalStopPlace:43833,IDFM:C01743,Luxembourg
+IDFM:monomodalStopPlace:44500,IDFM:C01743,Port Royal
+IDFM:monomodalStopPlace:473890,IDFM:C01743,Denfert-Rochereau
+IDFM:monomodalStopPlace:473843,IDFM:C01743,Cité Universitaire
+IDFM:monomodalStopPlace:45877,IDFM:C01743,Gentilly
+IDFM:monomodalStopPlace:43607,IDFM:C01743,Laplace
+IDFM:monomodalStopPlace:43067,IDFM:C01743,Arcueil - Cachan
+IDFM:monomodalStopPlace:44493,IDFM:C01743,Bagneux
+IDFM:monomodalStopPlace:43097,IDFM:C01743,Bourg-la-Reine
+IDFM:monomodalStopPlace:43177,IDFM:C01743,Parc de Sceaux
+IDFM:monomodalStopPlace:46007,IDFM:C01743,La Croix de Berny
+IDFM:monomodalStopPlace:43066,IDFM:C01743,Antony
+IDFM:monomodalStopPlace:43124,IDFM:C01743,Fontaine Michalon
+IDFM:monomodalStopPlace:43228,IDFM:C01743,Les Baconnets
+IDFM:monomodalStopPlace:47940,IDFM:C01743,Massy - Verrières
+IDFM:monomodalStopPlace:58774,IDFM:C01743,Massy - Palaiseau
+IDFM:monomodalStopPlace:43147,IDFM:C01741,La Verrière
+IDFM:monomodalStopPlace:43209,IDFM:C01741,Trappes
+IDFM:monomodalStopPlace:461504,IDFM:C01741,Saint-Quentin en Yvelines - Montigny-le-Bretonneux
+IDFM:monomodalStopPlace:46990,IDFM:C01741,Saint-Cyr
+IDFM:monomodalStopPlace:43219,IDFM:C01741,Versailles Chantiers
+IDFM:monomodalStopPlace:43241,IDFM:C01741,Chaville Rive Droite
+IDFM:monomodalStopPlace:47767,IDFM:C01741,Sèvres - Ville-d'Avray
+IDFM:monomodalStopPlace:43196,IDFM:C01741,Saint-Cloud
+IDFM:monomodalStopPlace:43205,IDFM:C01741,Suresnes Mont Valérien
+IDFM:monomodalStopPlace:43184,IDFM:C01741,Puteaux
+IDFM:monomodalStopPlace:470549,IDFM:C01741,La Défense
+IDFM:monomodalStopPlace:411482,IDFM:C01731,Montargis
+IDFM:monomodalStopPlace:411488,IDFM:C01731,Ferrières - Fontenay
+IDFM:monomodalStopPlace:58955,IDFM:C01731,Dordives
+IDFM:monomodalStopPlace:47118,IDFM:C01731,Souppes - Château-Landon
+IDFM:monomodalStopPlace:47119,IDFM:C01731,Bagneaux-sur-Loing
+IDFM:monomodalStopPlace:43245,IDFM:C01731,Nemours-Saint-Pierre
+IDFM:monomodalStopPlace:47124,IDFM:C01731,Bourron-Marlotte - Grez
+IDFM:monomodalStopPlace:47125,IDFM:C01731,Montigny-sur-Loing
+IDFM:monomodalStopPlace:47130,IDFM:C01731,Moret - Veneux-les-Sablons
+IDFM:monomodalStopPlace:47961,IDFM:C01731,Thomery
+IDFM:monomodalStopPlace:47911,IDFM:C01731,Fontainebleau - Avon
+IDFM:monomodalStopPlace:47654,IDFM:C01731,Bois-le-Roi
+IDFM:monomodalStopPlace:47909,IDFM:C01731,Melun
+IDFM:monomodalStopPlace:470195,IDFM:C01731,Gare de Lyon
+IDFM:monomodalStopPlace:47878,IDFM:C01743,Parc des Expositions
+IDFM:monomodalStopPlace:58793,IDFM:C01743,Villepinte
+IDFM:monomodalStopPlace:43193,IDFM:C01743,Sevran Beaudottes
+IDFM:monomodalStopPlace:46163,IDFM:C01743,Le Blanc-Mesnil
+IDFM:monomodalStopPlace:43122,IDFM:C01743,Drancy
+IDFM:monomodalStopPlace:43231,IDFM:C01743,Le Bourget
+IDFM:monomodalStopPlace:43140,IDFM:C01743,La Courneuve - Aubervilliers
+IDFM:monomodalStopPlace:43145,IDFM:C01743,La Plaine Stade de France
+IDFM:monomodalStopPlace:47009,IDFM:C01743,Palaiseau
+IDFM:monomodalStopPlace:43175,IDFM:C01743,Palaiseau - Villebon
+IDFM:monomodalStopPlace:474069,IDFM:C01743,Lozère
+IDFM:monomodalStopPlace:43232,IDFM:C01743,Le Guichet
+IDFM:monomodalStopPlace:43086,IDFM:C01743,Orsay Ville
+IDFM:monomodalStopPlace:43103,IDFM:C01743,Bures-sur-Yvette
+IDFM:monomodalStopPlace:47046,IDFM:C01743,La Hacquinière
+IDFM:monomodalStopPlace:47888,IDFM:C01743,Gif-sur-Yvette
+IDFM:monomodalStopPlace:47052,IDFM:C01743,Courcelle-sur-Yvette
+IDFM:monomodalStopPlace:47889,IDFM:C01743,Saint-Rémy-lès-Chevreuse
+IDFM:monomodalStopPlace:43198,IDFM:C01742,Saint-Germain-en-Laye
+IDFM:monomodalStopPlace:43237,IDFM:C01742,Le Vésinet - Le Pecq
+IDFM:monomodalStopPlace:53784,IDFM:C01742,Le Vésinet - Centre
+IDFM:monomodalStopPlace:53783,IDFM:C01742,Chatou - Croissy
+IDFM:monomodalStopPlace:58875,IDFM:C01742,Rueil-Malmaison
+IDFM:monomodalStopPlace:43171,IDFM:C01742,Nanterre Ville
+IDFM:monomodalStopPlace:43170,IDFM:C01742,Nanterre Université
+IDFM:monomodalStopPlace:43169,IDFM:C01742,Nanterre Préfecture
+IDFM:monomodalStopPlace:470549,IDFM:C01742,La Défense
+IDFM:monomodalStopPlace:58759,IDFM:C01742,Charles de Gaulle - Etoile
+IDFM:monomodalStopPlace:45873,IDFM:C01742,Auber
+IDFM:monomodalStopPlace:45102,IDFM:C01742,Châtelet les Halles
+IDFM:monomodalStopPlace:470195,IDFM:C01742,Gare de Lyon
+IDFM:monomodalStopPlace:473875,IDFM:C01742,Nation
+IDFM:monomodalStopPlace:43224,IDFM:C01742,Vincennes
+IDFM:monomodalStopPlace:47900,IDFM:C01742,Val de Fontenay
+IDFM:monomodalStopPlace:43172,IDFM:C01742,Neuilly-Plaisance
+IDFM:monomodalStopPlace:43101,IDFM:C01742,Bry-sur-Marne
+IDFM:monomodalStopPlace:474082,IDFM:C01742,Noisy-le-Grand - Mont d'Est
+IDFM:monomodalStopPlace:58937,IDFM:C01742,Noisy - Champs
+IDFM:monomodalStopPlace:44199,IDFM:C01742,Noisiel
+IDFM:monomodalStopPlace:43152,IDFM:C01742,Lognes
+IDFM:monomodalStopPlace:43207,IDFM:C01742,Torcy
+IDFM:monomodalStopPlace:58874,IDFM:C01742,Bussy-Saint-Georges
+IDFM:monomodalStopPlace:43213,IDFM:C01742,Val d'Europe
+IDFM:monomodalStopPlace:43239,IDFM:C01742,Marne-la-Vallée Chessy
+IDFM:monomodalStopPlace:58566,IDFM:C01740,Gare Saint-Lazare
+IDFM:monomodalStopPlace:47923,IDFM:C01740,Bécon les Bruyères
+IDFM:monomodalStopPlace:43118,IDFM:C01740,Courbevoie
+IDFM:monomodalStopPlace:470549,IDFM:C01740,La Défense
+IDFM:monomodalStopPlace:43184,IDFM:C01740,Puteaux
+IDFM:monomodalStopPlace:422065,IDFM:C01740,Le Val d'Or
+IDFM:monomodalStopPlace:43196,IDFM:C01740,Saint-Cloud
+IDFM:monomodalStopPlace:47770,IDFM:C01740,Garches - Marnes-la-Coquette
+IDFM:monomodalStopPlace:43216,IDFM:C01740,Vaucresson
+IDFM:monomodalStopPlace:47880,IDFM:C01740,La Celle-Saint-Cloud
+IDFM:monomodalStopPlace:47790,IDFM:C01740,Bougival
+IDFM:monomodalStopPlace:473506,IDFM:C01740,Louveciennes
+IDFM:monomodalStopPlace:43248,IDFM:C01740,Marly-le-Roi
+IDFM:monomodalStopPlace:47937,IDFM:C01740,L'Étang-la-Ville
+IDFM:monomodalStopPlace:47954,IDFM:C01740,Saint-Nom-la-Bretèche Forêt de Marly
+IDFM:monomodalStopPlace:43084,IDFM:C01727,Issy
+IDFM:monomodalStopPlace:43227,IDFM:C01727,Les Ardoines
+IDFM:monomodalStopPlace:43110,IDFM:C01727,Choisy-le-Roi
+IDFM:monomodalStopPlace:46307,IDFM:C01727,Villeneuve-le-Roi
+IDFM:monomodalStopPlace:46387,IDFM:C01727,Ablon
+IDFM:monomodalStopPlace:46395,IDFM:C01727,Athis-Mons
+IDFM:monomodalStopPlace:59038,IDFM:C01739,Vernon - Giverny
+IDFM:monomodalStopPlace:46984,IDFM:C01739,Bonnières
+IDFM:monomodalStopPlace:479059,IDFM:C01739,Rosny-sur-Seine
+IDFM:monomodalStopPlace:43157,IDFM:C01739,Mantes-la-Jolie
+IDFM:monomodalStopPlace:58566,IDFM:C01739,Gare Saint-Lazare
+IDFM:monomodalStopPlace:44411,IDFM:C01737,Pontoise
+IDFM:monomodalStopPlace:47599,IDFM:C01737,Saint-Ouen-l'Aumône
+IDFM:monomodalStopPlace:43150,IDFM:C01737,Saint-Ouen-l'Aumône Liesse
+IDFM:monomodalStopPlace:43180,IDFM:C01737,Pierrelaye
+IDFM:monomodalStopPlace:43166,IDFM:C01737,Montigny - Beauchamp
+IDFM:monomodalStopPlace:43126,IDFM:C01737,Franconville - Le Plessis-Bouchard
+IDFM:monomodalStopPlace:43105,IDFM:C01737,Cernay
+IDFM:monomodalStopPlace:47898,IDFM:C01737,Ermont - Eaubonne
+IDFM:monomodalStopPlace:46477,IDFM:C01737,Champ de Courses d'Enghien
+IDFM:monomodalStopPlace:43075,IDFM:C01737,Enghien-les-Bains
+IDFM:monomodalStopPlace:46470,IDFM:C01737,La Barre Ormesson
+IDFM:monomodalStopPlace:43078,IDFM:C01737,Épinay - Villetaneuse
+IDFM:monomodalStopPlace:412743,IDFM:C01737,Saint-Denis
+IDFM:monomodalStopPlace:462394,IDFM:C01737,Gare du Nord
+IDFM:monomodalStopPlace:43166,IDFM:C01727,Montigny - Beauchamp
+IDFM:monomodalStopPlace:43126,IDFM:C01727,Franconville - Le Plessis-Bouchard
+IDFM:monomodalStopPlace:43105,IDFM:C01727,Cernay
+IDFM:monomodalStopPlace:47898,IDFM:C01727,Ermont - Eaubonne
+IDFM:monomodalStopPlace:43201,IDFM:C01727,Saint-Gratien
+IDFM:monomodalStopPlace:43077,IDFM:C01727,Épinay-sur-Seine
+IDFM:monomodalStopPlace:43130,IDFM:C01727,Gennevilliers
+IDFM:monomodalStopPlace:43230,IDFM:C01727,Les Grésillons
+IDFM:monomodalStopPlace:43203,IDFM:C01727,Saint-Ouen
+IDFM:monomodalStopPlace:44514,IDFM:C01727,Porte de Clichy
+IDFM:monomodalStopPlace:44314,IDFM:C01727,Péreire Levallois
+IDFM:monomodalStopPlace:415093,IDFM:C01727,Neuilly Porte Maillot
+IDFM:monomodalStopPlace:45437,IDFM:C01727,Avenue Foch
+IDFM:monomodalStopPlace:45447,IDFM:C01727,Avenue Henri Martin
+IDFM:monomodalStopPlace:45453,IDFM:C01727,Boulainvilliers
+IDFM:monomodalStopPlace:45419,IDFM:C01727,Avenue du Président Kennedy Maison de Radio France
+IDFM:monomodalStopPlace:46366,IDFM:C01727,Ivry-sur-Seine
+IDFM:monomodalStopPlace:46375,IDFM:C01727,Vitry-sur-Seine
+IDFM:monomodalStopPlace:46298,IDFM:C01727,Les Saules
+IDFM:monomodalStopPlace:46299,IDFM:C01727,Orly Ville
+IDFM:monomodalStopPlace:47907,IDFM:C01727,Pont de Rungis Aéroport d'Orly
+IDFM:monomodalStopPlace:46965,IDFM:C01739,Mantes Station
+IDFM:monomodalStopPlace:47882,IDFM:C01739,Épône - Mézières
+IDFM:monomodalStopPlace:43070,IDFM:C01739,Aubergenville Élisabethville
+IDFM:monomodalStopPlace:47881,IDFM:C01739,Les Mureaux
+IDFM:monomodalStopPlace:54249,IDFM:C01739,Les Clairières de Verneuil
+IDFM:monomodalStopPlace:47964,IDFM:C01739,Vernouillet - Verneuil
+IDFM:monomodalStopPlace:47966,IDFM:C01739,Villennes-sur-Seine
+IDFM:monomodalStopPlace:47874,IDFM:C01739,Poissy
+IDFM:monomodalStopPlace:43082,IDFM:C01739,Houilles - Carrières-sur-Seine
+IDFM:monomodalStopPlace:411492,IDFM:C01736,Dreux
+IDFM:monomodalStopPlace:411495,IDFM:C01736,Marchezais - Broué
+IDFM:monomodalStopPlace:47935,IDFM:C01736,Houdan
+IDFM:monomodalStopPlace:47959,IDFM:C01736,Tacoignières - Richebourg
+IDFM:monomodalStopPlace:47921,IDFM:C01736,Orgerus - Béhoust
+IDFM:monomodalStopPlace:47903,IDFM:C01736,Garancières - La Queue
+IDFM:monomodalStopPlace:46850,IDFM:C01736,Montfort-l'Amaury - Méré
+IDFM:monomodalStopPlace:46847,IDFM:C01736,Gare de Villiers Neauphle Pontchartrain
+IDFM:monomodalStopPlace:47885,IDFM:C01736,Plaisir - Grignon
+IDFM:monomodalStopPlace:43219,IDFM:C01736,Versailles Chantiers
+IDFM:monomodalStopPlace:43238,IDFM:C01736,Gare Montparnasse
+IDFM:5606,IDFM:C01842,Gare de Sarcelles - Saint-Brice
+IDFM:38581,IDFM:C01842,Gare de Groslay
+IDFM:471012,IDFM:C01842,Gare de Deuil-Montmagny
+IDFM:494271,IDFM:C01842,Saint-Denis
+IDFM:491411,IDFM:C01842,Gare du Nord
+IDFM:37117,IDFM:C01842,Gare de l'Est
+IDFM:monomodalStopPlace:45493,IDFM:C01740,Pont Cardinet
+IDFM:monomodalStopPlace:43112,IDFM:C01740,Clichy - Levallois
+IDFM:monomodalStopPlace:43069,IDFM:C01740,Asnières-sur-Seine
+IDFM:monomodalStopPlace:47969,IDFM:C01740,Les Vallées
+IDFM:monomodalStopPlace:47412,IDFM:C01740,La Garenne-Colombes
+IDFM:monomodalStopPlace:43170,IDFM:C01740,Nanterre Université
+IDFM:monomodalStopPlace:43082,IDFM:C01740,Houilles - Carrières-sur-Seine
+IDFM:monomodalStopPlace:43191,IDFM:C01740,Sartrouville
+IDFM:monomodalStopPlace:46647,IDFM:C01740,Achères Ville
+IDFM:monomodalStopPlace:43114,IDFM:C01740,Conflans Fin d'Oise
+IDFM:monomodalStopPlace:47879,IDFM:C01740,Neuville Université
+IDFM:monomodalStopPlace:44559,IDFM:C01740,Cergy Préfecture
+IDFM:monomodalStopPlace:47897,IDFM:C01740,Cergy Saint-Christophe
+IDFM:monomodalStopPlace:43104,IDFM:C01740,Cergy le Haut
+IDFM:monomodalStopPlace:43208,IDFM:C01729,Tournan
+IDFM:monomodalStopPlace:43131,IDFM:C01729,Gretz-Armainvilliers
+IDFM:monomodalStopPlace:462901,IDFM:C01729,Ozoir-la-Ferrière
+IDFM:monomodalStopPlace:46568,IDFM:C01729,Roissy-en-Brie
+IDFM:monomodalStopPlace:43074,IDFM:C01729,Émerainville - Pontault-Combault
+IDFM:monomodalStopPlace:58288,IDFM:C01729,Les Yvris Noisy-le-Grand
+IDFM:monomodalStopPlace:43223,IDFM:C01729,Villiers-sur-Marne - Le Plessis-Trévise
+IDFM:monomodalStopPlace:47900,IDFM:C01729,Val de Fontenay
+IDFM:monomodalStopPlace:44201,IDFM:C01729,Noisy-le-Sec
+IDFM:monomodalStopPlace:43176,IDFM:C01729,Pantin
+IDFM:monomodalStopPlace:58498,IDFM:C01729,Rosa Parks
+IDFM:monomodalStopPlace:58572,IDFM:C01729,Magenta
+IDFM:monomodalStopPlace:58718,IDFM:C01729,Haussmann Saint-Lazare
+IDFM:monomodalStopPlace:415093,IDFM:C01729,Neuilly Porte Maillot
+IDFM:monomodalStopPlace:470549,IDFM:C01729,La Défense
+IDFM:monomodalStopPlace:487011,IDFM:C01729,Nanterre-La-Folie
+IDFM:monomodalStopPlace:462394,IDFM:C01746,Gare du Nord
+IDFM:472536,IDFM:C01746,Persan - Beaumont
+IDFM:472914,IDFM:C01746,Beauvais
+IDFM:monomodalStopPlace:411479,IDFM:C01745,Laroche - Migennes
+IDFM:monomodalStopPlace:411467,IDFM:C01745,Joigny
+IDFM:monomodalStopPlace:411473,IDFM:C01745,Saint-Julien du Sault
+IDFM:monomodalStopPlace:411476,IDFM:C01745,Villeneuve-sur-Yonne
+IDFM:monomodalStopPlace:411455,IDFM:C01745,Étigny - Véron
+IDFM:monomodalStopPlace:411452,IDFM:C01745,Sens
+IDFM:monomodalStopPlace:411458,IDFM:C01745,Pont-sur-Yonne
+IDFM:monomodalStopPlace:411461,IDFM:C01745,Champigny-sur-Yonne
+IDFM:monomodalStopPlace:411464,IDFM:C01745,Villeneuve-la-Guyard
+IDFM:471462,IDFM:C01745,Montereau
+IDFM:470966,IDFM:C01745,Champagne-sur-Seine
+IDFM:monomodalStopPlace:470195,IDFM:C01745,Gare de Lyon
+IDFM:monomodalStopPlace:470195,IDFM:C01728,Gare de Lyon
+IDFM:monomodalStopPlace:43154,IDFM:C01728,Maisons-Alfort - Alfortville
+IDFM:monomodalStopPlace:464040,IDFM:C01728,Le Vert de Maisons
+IDFM:monomodalStopPlace:46286,IDFM:C01728,Créteil Pompadour
+IDFM:monomodalStopPlace:45067,IDFM:C01728,Villeneuve-Saint-Georges
+IDFM:monomodalStopPlace:47684,IDFM:C01728,Montgeron - Crosne
+IDFM:monomodalStopPlace:43226,IDFM:C01728,Yerres
+IDFM:monomodalStopPlace:58873,IDFM:C01728,Brunoy
+IDFM:monomodalStopPlace:47924,IDFM:C01728,Boussy-Saint-Antoine
+IDFM:monomodalStopPlace:45771,IDFM:C01728,Combs-la-Ville - Quincy
+IDFM:monomodalStopPlace:47669,IDFM:C01728,Lieusaint - Moissy
+IDFM:monomodalStopPlace:47665,IDFM:C01728,Savigny-le-Temple - Nandy
+IDFM:monomodalStopPlace:42516,IDFM:C01728,Cesson
+IDFM:monomodalStopPlace:45784,IDFM:C01728,Le Mée
+IDFM:monomodalStopPlace:47909,IDFM:C01728,Melun
+IDFM:monomodalStopPlace:427870,IDFM:C01736,Rambouillet
+IDFM:monomodalStopPlace:43235,IDFM:C01736,Le Perray
+IDFM:monomodalStopPlace:43229,IDFM:C01736,Les Essarts-le-Roi
+IDFM:monomodalStopPlace:47932,IDFM:C01736,Coignières
+IDFM:monomodalStopPlace:43147,IDFM:C01736,La Verrière
+IDFM:monomodalStopPlace:43209,IDFM:C01736,Trappes
+IDFM:monomodalStopPlace:461504,IDFM:C01736,Saint-Quentin en Yvelines - Montigny-le-Bretonneux
+IDFM:monomodalStopPlace:46990,IDFM:C01736,Saint-Cyr
+IDFM:monomodalStopPlace:462388,IDFM:C01736,Viroflay Rive Gauche
+IDFM:monomodalStopPlace:43108,IDFM:C01736,Chaville Rive Gauche
+IDFM:monomodalStopPlace:43195,IDFM:C01736,Sèvres Rive Gauche
+IDFM:monomodalStopPlace:43088,IDFM:C01736,Gare de Bellevue
+IDFM:monomodalStopPlace:43162,IDFM:C01736,Meudon
+IDFM:monomodalStopPlace:43111,IDFM:C01736,Clamart
+IDFM:monomodalStopPlace:43214,IDFM:C01736,Vanves - Malakoff
+IDFM:monomodalStopPlace:43205,IDFM:C01740,Suresnes Mont Valérien
+IDFM:monomodalStopPlace:47767,IDFM:C01740,Sèvres - Ville-d'Avray
+IDFM:monomodalStopPlace:43241,IDFM:C01740,Chaville Rive Droite
+IDFM:monomodalStopPlace:46689,IDFM:C01740,Viroflay Rive Droite
+IDFM:monomodalStopPlace:43167,IDFM:C01740,Montreuil
+IDFM:monomodalStopPlace:44602,IDFM:C01740,Versailles Rive Droite
+IDFM:monomodalStopPlace:43181,IDFM:C01736,Plaisir - Les Clayes
+IDFM:monomodalStopPlace:43221,IDFM:C01736,Villepreux - Les Clayes
+IDFM:monomodalStopPlace:47884,IDFM:C01736,Fontenay-le-Fleury
+IDFM:monomodalStopPlace:47875,IDFM:C01739,Argenteuil
+IDFM:monomodalStopPlace:43116,IDFM:C01739,Cormeilles-en-Parisis
+IDFM:monomodalStopPlace:47447,IDFM:C01739,Conflans-Sainte-Honorine
+IDFM:monomodalStopPlace:43114,IDFM:C01739,Conflans Fin d'Oise
+IDFM:monomodalStopPlace:43160,IDFM:C01739,Maurecourt
+IDFM:monomodalStopPlace:47916,IDFM:C01739,Andrésy
+IDFM:monomodalStopPlace:47929,IDFM:C01739,Chanteloup-les-Vignes
+IDFM:monomodalStopPlace:46926,IDFM:C01739,Triel-sur-Seine
+IDFM:monomodalStopPlace:43217,IDFM:C01739,Vaux-sur-Seine
+IDFM:monomodalStopPlace:46902,IDFM:C01739,Thun le Paradis
+IDFM:monomodalStopPlace:46897,IDFM:C01739,Meulan - Hardricourt
+IDFM:monomodalStopPlace:43137,IDFM:C01739,Juziers
+IDFM:monomodalStopPlace:43129,IDFM:C01739,Gargenville
+IDFM:monomodalStopPlace:46975,IDFM:C01739,Issou - Porcheville
+IDFM:monomodalStopPlace:43151,IDFM:C01739,Limay
+IDFM:monomodalStopPlace:43161,IDFM:C01730,Meaux
+IDFM:monomodalStopPlace:47322,IDFM:C01730,Esbly
+IDFM:monomodalStopPlace:427872,IDFM:C01730,Lagny - Thorigny
+IDFM:monomodalStopPlace:43211,IDFM:C01730,Vaires - Torcy
+IDFM:monomodalStopPlace:58879,IDFM:C01730,Chelles - Gournay
+IDFM:monomodalStopPlace:470519,IDFM:C01730,Gare de l'Est
+IDFM:monomodalStopPlace:47920,IDFM:C01737,Ermont Halte
+IDFM:monomodalStopPlace:46482,IDFM:C01737,Gros Noyer Saint-Prix
+IDFM:monomodalStopPlace:48964,IDFM:C01737,Saint-Leu-la-Forêt
+IDFM:monomodalStopPlace:47963,IDFM:C01737,Vaucelles
+IDFM:monomodalStopPlace:43206,IDFM:C01737,Taverny
+IDFM:monomodalStopPlace:43090,IDFM:C01737,Bessancourt
+IDFM:monomodalStopPlace:47580,IDFM:C01737,Frépillon
+IDFM:monomodalStopPlace:47582,IDFM:C01737,Méry-sur-Oise
+IDFM:monomodalStopPlace:47585,IDFM:C01737,Mériel
+IDFM:monomodalStopPlace:47588,IDFM:C01737,Valmondois
+IDFM:monomodalStopPlace:47589,IDFM:C01737,L'Isle-Adam - Parmain
+IDFM:monomodalStopPlace:47590,IDFM:C01737,Champagne-sur-Oise
+IDFM:monomodalStopPlace:43178,IDFM:C01737,Persan - Beaumont
+IDFM:monomodalStopPlace:43186,IDFM:C01743,Robinson
+IDFM:monomodalStopPlace:43125,IDFM:C01743,Fontenay-aux-Roses
+IDFM:monomodalStopPlace:59206,IDFM:C01743,Sceaux
+IDFM:monomodalStopPlace:47876,IDFM:C01728,Goussainville
+IDFM:monomodalStopPlace:43222,IDFM:C01728,Villiers-le-Bel - Gonesse - Arnouville
+IDFM:monomodalStopPlace:43251,IDFM:C01728,Garges - Sarcelles
+IDFM:monomodalStopPlace:43179,IDFM:C01728,Pierrefitte - Stains
+IDFM:monomodalStopPlace:412743,IDFM:C01728,Saint-Denis
+IDFM:monomodalStopPlace:43204,IDFM:C01728,Stade de France Saint-Denis
+IDFM:monomodalStopPlace:462394,IDFM:C01728,Gare du Nord
+IDFM:monomodalStopPlace:45102,IDFM:C01728,Châtelet les Halles
+IDFM:monomodalStopPlace:43115,IDFM:C01728,Corbeil-Essonnes
+IDFM:monomodalStopPlace:45745,IDFM:C01728,Évry - Val de Seine
+IDFM:monomodalStopPlace:45860,IDFM:C01728,Grand Bourg
+IDFM:monomodalStopPlace:47948,IDFM:C01728,Ris-Orangis
+IDFM:monomodalStopPlace:43225,IDFM:C01728,Viry-Châtillon
+IDFM:monomodalStopPlace:45739,IDFM:C01728,Juvisy
+IDFM:monomodalStopPlace:47528,IDFM:C01737,Luzarches
+IDFM:monomodalStopPlace:47951,IDFM:C01737,Seugy
+IDFM:monomodalStopPlace:47525,IDFM:C01737,Viarmes
+IDFM:monomodalStopPlace:47524,IDFM:C01737,Belloy - Saint-Martin
+IDFM:monomodalStopPlace:47522,IDFM:C01737,Villaines
+IDFM:monomodalStopPlace:43168,IDFM:C01737,Montsoult - Maffliers
+IDFM:monomodalStopPlace:47517,IDFM:C01737,Bouffémont - Moisselles
+IDFM:monomodalStopPlace:43120,IDFM:C01737,Domont
+IDFM:monomodalStopPlace:43073,IDFM:C01737,Écouen - Ézanville
+IDFM:monomodalStopPlace:43190,IDFM:C01737,Sarcelles - Saint-Brice
+IDFM:monomodalStopPlace:43133,IDFM:C01737,Groslay
+IDFM:monomodalStopPlace:473159,IDFM:C01737,Deuil - Montmagny
+IDFM:monomodalStopPlace:42356,IDFM:C01729,Rosny Bois Perrier
+IDFM:monomodalStopPlace:47877,IDFM:C01729,Rosny-sous-Bois
+IDFM:monomodalStopPlace:46552,IDFM:C01729,Nogent - Le Perreux
+IDFM:monomodalStopPlace:58267,IDFM:C01729,Les Boullereaux Champigny
+IDFM:monomodalStopPlace:46857,IDFM:C01736,Beynes
+IDFM:monomodalStopPlace:46884,IDFM:C01736,Mareil-sur-Mauldre
+IDFM:monomodalStopPlace:46886,IDFM:C01736,Maule
+IDFM:monomodalStopPlace:47944,IDFM:C01736,Nézel - Aulnay
+IDFM:monomodalStopPlace:47882,IDFM:C01736,Épône - Mézières
+IDFM:monomodalStopPlace:43157,IDFM:C01736,Mantes-la-Jolie
+IDFM:monomodalStopPlace:43192,IDFM:C01727,Savigny-sur-Orge
+IDFM:monomodalStopPlace:43076,IDFM:C01727,Épinay-sur-Orge
+IDFM:monomodalStopPlace:43188,IDFM:C01727,Sainte-Geneviève-des-Bois
+IDFM:monomodalStopPlace:43202,IDFM:C01727,Saint-Michel-sur-Orge
+IDFM:monomodalStopPlace:47939,IDFM:C01727,La Norville - Saint-Germain-lès-Arpajon
+IDFM:monomodalStopPlace:43068,IDFM:C01727,Arpajon
+IDFM:monomodalStopPlace:415484,IDFM:C01727,Égly
+IDFM:monomodalStopPlace:47925,IDFM:C01727,Breuillet - Bruyères-le-Châtel
+IDFM:monomodalStopPlace:43099,IDFM:C01727,Breuillet Village
+IDFM:monomodalStopPlace:47952,IDFM:C01727,Saint-Chéron
+IDFM:monomodalStopPlace:47950,IDFM:C01727,Sermaise
+IDFM:monomodalStopPlace:43121,IDFM:C01727,Dourdan
+IDFM:monomodalStopPlace:47095,IDFM:C01727,Dourdan la Forêt
+IDFM:monomodalStopPlace:43208,IDFM:C01730,Tournan
+IDFM:monomodalStopPlace:43247,IDFM:C01730,Marles-en-Brie
+IDFM:monomodalStopPlace:47942,IDFM:C01730,Mortcerf
+IDFM:monomodalStopPlace:47205,IDFM:C01730,Guérard - La Celle-sur-Morin
+IDFM:monomodalStopPlace:47199,IDFM:C01730,Faremoutiers - Pommeuse
+IDFM:monomodalStopPlace:47943,IDFM:C01730,Mouroux
+IDFM:monomodalStopPlace:43117,IDFM:C01730,Coulommiers
+IDFM:monomodalStopPlace:43164,IDFM:C01743,Mitry - Claye
+IDFM:monomodalStopPlace:46725,IDFM:C01743,Villeparisis - Mitry-le-Neuf
+IDFM:monomodalStopPlace:46222,IDFM:C01743,Vert Galant
+IDFM:monomodalStopPlace:43194,IDFM:C01743,Sevran - Livry
+IDFM:monomodalStopPlace:45735,IDFM:C01728,Vigneux-sur-Seine
+IDFM:monomodalStopPlace:47603,IDFM:C01739,Herblay
+IDFM:monomodalStopPlace:43143,IDFM:C01739,La Frette - Montigny
+IDFM:monomodalStopPlace:43212,IDFM:C01739,Val d'Argenteuil
+IDFM:monomodalStopPlace:44411,IDFM:C01727,Pontoise
+IDFM:monomodalStopPlace:47599,IDFM:C01727,Saint-Ouen-l'Aumône
+IDFM:monomodalStopPlace:43150,IDFM:C01727,Saint-Ouen-l'Aumône Liesse
+IDFM:monomodalStopPlace:43180,IDFM:C01727,Pierrelaye
+IDFM:monomodalStopPlace:47874,IDFM:C01742,Poissy
+IDFM:monomodalStopPlace:47915,IDFM:C01742,Achères Grand Cormier
+IDFM:monomodalStopPlace:473109,IDFM:C01742,Maisons-Laffitte
+IDFM:monomodalStopPlace:43191,IDFM:C01742,Sartrouville
+IDFM:monomodalStopPlace:43082,IDFM:C01742,Houilles - Carrières-sur-Seine
+IDFM:493779,IDFM:C01841,Val d'Europe
+IDFM:15378,IDFM:C01841,Gare de Meaux (Quai A)
+IDFM:9321,IDFM:C01849,Cergy Le Haut RER
+IDFM:8917,IDFM:C01849,Cergy Saint-Christophe RER
+IDFM:483223,IDFM:C01849,Préfecture
+IDFM:35026,IDFM:C01849,Gare de Neuville Université
+IDFM:23054,IDFM:C01849,Gare de Conflans Fin d'Oise
+IDFM:473025,IDFM:C01849,Achères Ville
+IDFM:480704,IDFM:C01849,Gare de Maisons-Laffitte
+IDFM:7685,IDFM:C01849,Gare de Sartrouville
+IDFM:471014,IDFM:C01849,Gare de Houilles - Carrières-sur-Seine
+IDFM:423185,IDFM:C01849,Nanterre - Université RER
+IDFM:36825,IDFM:C01849,Gare de La Garenne-Colombes
+IDFM:23771,IDFM:C01849,Rue de l'Aigle / Les Vallées
+IDFM:8083,IDFM:C01849,Place de Belgique / Bécon les Bruyères
+IDFM:424724,IDFM:C01849,Rue de la Station / Asnières-sur-Seine
+IDFM:22940,IDFM:C01849,Gare de Clichy - Levallois
+IDFM:27476,IDFM:C01849,Pont Cardinet
+IDFM:28984,IDFM:C01849,Gare Saint-Lazare
+IDFM:monomodalStopPlace:411440,IDFM:C01737,Creil
+IDFM:monomodalStopPlace:411329,IDFM:C01737,Saint-Leu-d'Esserent
+IDFM:monomodalStopPlace:411326,IDFM:C01737,Précy-sur-Oise
+IDFM:monomodalStopPlace:411332,IDFM:C01737,Boran-sur-Oise
+IDFM:monomodalStopPlace:47533,IDFM:C01737,Bruyères-sur-Oise
+IDFM:monomodalStopPlace:47918,IDFM:C01737,Auvers-sur-Oise
+IDFM:monomodalStopPlace:47591,IDFM:C01737,Chaponval
+IDFM:monomodalStopPlace:47595,IDFM:C01737,Pont Petit
+IDFM:monomodalStopPlace:47596,IDFM:C01737,Épluches
+IDFM:monomodalStopPlace:58774,IDFM:C02711,Massy - Palaiseau
+IDFM:monomodalStopPlace:43083,IDFM:C02711,Igny
+IDFM:monomodalStopPlace:43091,IDFM:C02711,Bièvres
+IDFM:monomodalStopPlace:43215,IDFM:C02711,Vauboyen
+IDFM:monomodalStopPlace:43136,IDFM:C02711,Jouy-en-Josas
+IDFM:monomodalStopPlace:57674,IDFM:C02711,Petit Jouy Les Loges
+IDFM:monomodalStopPlace:43219,IDFM:C02711,Versailles Chantiers
+IDFM:monomodalStopPlace:45850,IDFM:C01728,Le Bras de Fer
+IDFM:monomodalStopPlace:47906,IDFM:C01728,Évry - Courcouronnes
+IDFM:monomodalStopPlace:48489,IDFM:C01728,Orangis Bois de l'Épine
+IDFM:monomodalStopPlace:43132,IDFM:C01728,Grigny Centre
+IDFM:monomodalStopPlace:46304,IDFM:C01728,Villeneuve Triage
+IDFM:monomodalStopPlace:58879,IDFM:C01729,Chelles - Gournay
+IDFM:monomodalStopPlace:43127,IDFM:C01729,Le Chénay Gagny
+IDFM:monomodalStopPlace:43044,IDFM:C01729,Gagny
+IDFM:monomodalStopPlace:47901,IDFM:C01729,Le Raincy - Villemomble - Montfermeil
+IDFM:monomodalStopPlace:43096,IDFM:C01729,Bondy
+IDFM:13271,IDFM:C01842,Gare d'Ermont Eaubonne
+IDFM:5565,IDFM:C01842,Place de la Libération
+IDFM:5296,IDFM:C01842,Gare de Saint-Leu-la-Forêt
+IDFM:470755,IDFM:C01842,Vaucelles
+IDFM:5216,IDFM:C01842,Gare de Taverny
+IDFM:5320,IDFM:C01842,Gare de Bessancourt
+IDFM:5324,IDFM:C01842,Gare de Frépillon
+IDFM:471915,IDFM:C01842,Méry-sur-Oise / Camille Plaquet
+IDFM:5477,IDFM:C01842,Gare de Mériel
+IDFM:29694,IDFM:C01842,Gare de Valmondois
+IDFM:40556,IDFM:C01842,Mairie - Gare / L'Isle-Adam - Parmain
+IDFM:41785,IDFM:C01842,Gare de Champagne-sur-Oise
+IDFM:492169,IDFM:C01842,Persan - Beaumont
+IDFM:monomodalStopPlace:47530,IDFM:C01737,Nointel - Mours
+IDFM:monomodalStopPlace:47946,IDFM:C01737,Presles - Courcelles
+IDFM:14402,IDFM:C01842,Gare de Champ de Courses d'Enghien
+IDFM:481584,IDFM:C01842,Gare d'Enghien-les-Bains
+IDFM:415321,IDFM:C01842,Place de la Barre
+IDFM:472592,IDFM:C01744,Chartres
+IDFM:471660,IDFM:C01744,Maintenon
+IDFM:472652,IDFM:C01744,Épernon
+IDFM:472543,IDFM:C01744,Rambouillet
+IDFM:472104,IDFM:C01744,Versailles Chantiers
+IDFM:monomodalStopPlace:43238,IDFM:C01744,Gare Montparnasse
+IDFM:monomodalStopPlace:473109,IDFM:C01740,Maisons-Laffitte
+IDFM:472854,IDFM:C01747,Château-Thierry
+IDFM:monomodalStopPlace:470519,IDFM:C01747,Gare de l'Est
+IDFM:monomodalStopPlace:47238,IDFM:C01742,Fontenay-sous-Bois
+IDFM:monomodalStopPlace:47886,IDFM:C01742,Nogent-sur-Marne
+IDFM:monomodalStopPlace:43135,IDFM:C01742,Joinville-le-Pont
+IDFM:monomodalStopPlace:44801,IDFM:C01742,Saint-Maur - Créteil
+IDFM:monomodalStopPlace:43234,IDFM:C01742,Le Parc de Saint-Maur
+IDFM:monomodalStopPlace:58270,IDFM:C01742,Champigny
+IDFM:monomodalStopPlace:43146,IDFM:C01742,La Varenne - Chennevières
+IDFM:monomodalStopPlace:58792,IDFM:C01742,Sucy - Bonneuil
+IDFM:monomodalStopPlace:43094,IDFM:C01742,Boissy-Saint-Léger
+IDFM:28632,IDFM:C01841,Verdun / Paris Est
+IDFM:4953,IDFM:C01841,Eglise / Trilport
+IDFM:472235,IDFM:C01841,Changis - Saint-Jean
+IDFM:479589,IDFM:C01841,Gare de La Ferté-sous-Jouarre (Quai B)
+IDFM:10923,IDFM:C01841,Gare de Nanteuil Saâcy
+IDFM:471182,IDFM:C01841,Nogent-L'Artaud - Charly
+IDFM:472250,IDFM:C01841,Chézy-sur-Marne
+IDFM:470653,IDFM:C01841,Château-Thierry
+IDFM:monomodalStopPlace:43104,IDFM:C01742,Cergy le Haut
+IDFM:monomodalStopPlace:47897,IDFM:C01742,Cergy Saint-Christophe
+IDFM:monomodalStopPlace:44559,IDFM:C01742,Cergy Préfecture
+IDFM:monomodalStopPlace:47879,IDFM:C01742,Neuville Université
+IDFM:monomodalStopPlace:43114,IDFM:C01742,Conflans Fin d'Oise
+IDFM:monomodalStopPlace:46647,IDFM:C01742,Achères Ville
+IDFM:monomodalStopPlace:47968,IDFM:C01728,Les Noues
+IDFM:monomodalStopPlace:44628,IDFM:C01728,Louvres
+IDFM:monomodalStopPlace:47958,IDFM:C01728,Survilliers - Fosses
+IDFM:monomodalStopPlace:411418,IDFM:C01728,La Borne Blanche
+IDFM:monomodalStopPlace:411421,IDFM:C01728,Orry-la-Ville - Coye
+IDFM:monomodalStopPlace:411428,IDFM:C01728,Chantilly - Gouvieux
+IDFM:monomodalStopPlace:411440,IDFM:C01728,Creil
+IDFM:424467,IDFM:C01841,Chelles - Gournay RER
+IDFM:472912,IDFM:C01841,Gare de Vaires - Torcy
+IDFM:412406,IDFM:C01841,Gare de Lagny Thorigny
+IDFM:10646,IDFM:C01841,Gare d'Esbly - Quai B
+IDFM:471030,IDFM:C01851,Paris Austerlitz
+IDFM:37556,IDFM:C01851,Bibliothèque François Mitterrand
+IDFM:27153,IDFM:C01851,Les Ardoines RER
+IDFM:22920,IDFM:C01851,Choisy-le-Roi RER
+IDFM:472084,IDFM:C01851,Gare de Villeneuve-le-Roi
+IDFM:423884,IDFM:C01851,Gare d'Ablon
+IDFM:423989,IDFM:C01851,Athis-Mons RER
+IDFM:471564,IDFM:C01851,Juvisy Gare routière Mairie
+IDFM:483760,IDFM:C01840,La Défense (Terminal Jules Verne)
+IDFM:7898,IDFM:C01840,Gare de Puteaux
+IDFM:25486,IDFM:C01840,Gare du Mont-Valérien
+IDFM:24919,IDFM:C01840,Gare de Saint-Cloud
+IDFM:35989,IDFM:C01840,Gare de Sèvres - Ville d'Avray
+IDFM:10241,IDFM:C01840,Gare de Chaville Rive Droite
+IDFM:477079,IDFM:C01840,Gare routière de Versailles Chantiers - Quai I
+IDFM:425660,IDFM:C01840,Saint-Quentin - Gare Routière des Prés
+IDFM:20837,IDFM:C01840,Trappes Gare
+IDFM:490759,IDFM:C01840,La Verrière Gare - Quai B
+IDFM:monomodalStopPlace:473594,IDFM:C01841,Gare de Val d'Europe
+IDFM:41443,IDFM:C01853,Noisy-le-Grand - Mont d'Est RER
+IDFM:40003,IDFM:C01853,Villiers-sur-Marne - Le Plessis-Trévise RER
+IDFM:39519,IDFM:C01853,Les Boullereaux - Champigny RER
+IDFM:411234,IDFM:C01853,Nogent-le-Perreux
+IDFM:472122,IDFM:C01853,Val de Fontenay RER
+IDFM:21171,IDFM:C01853,Rosny-sous-Bois RER
+IDFM:37615,IDFM:C01853,Bois Perrier RER - Rosny 2
+IDFM:monomodalStopPlace:43219,IDFM:C01727,Versailles Chantiers
+IDFM:monomodalStopPlace:46990,IDFM:C01727,Saint-Cyr
+IDFM:monomodalStopPlace:461504,IDFM:C01727,Saint-Quentin en Yvelines - Montigny-le-Bretonneux
+IDFM:monomodalStopPlace:47962,IDFM:C01730,Trilport
+IDFM:monomodalStopPlace:47928,IDFM:C01730,Changis - Saint-Jean
+IDFM:monomodalStopPlace:43246,IDFM:C01730,La Ferté-sous-Jouarre
+IDFM:monomodalStopPlace:47482,IDFM:C01730,Nanteuil - Saâcy
+IDFM:monomodalStopPlace:411384,IDFM:C01730,Nogent-L'Artaud - Charly
+IDFM:monomodalStopPlace:411381,IDFM:C01730,Chézy-sur-Marne
+IDFM:monomodalStopPlace:411378,IDFM:C01730,Château-Thierry
+IDFM:monomodalStopPlace:59038,IDFM:C01748,Vernon - Giverny
+IDFM:471925,IDFM:C01748,Mantes-la-Jolie
+IDFM:monomodalStopPlace:58566,IDFM:C01748,Gare Saint-Lazare
+IDFM:monomodalStopPlace:58566,IDFM:C02375,Gare Saint-Lazare
+IDFM:monomodalStopPlace:43157,IDFM:C02375,Mantes-la-Jolie
+IDFM:monomodalStopPlace:43100,IDFM:C02375,Bréval
+IDFM:monomodalStopPlace:411362,IDFM:C02375,Bueil
+IDFM:monomodalStopPlace:411365,IDFM:C02375,Évreux Normandie
+IDFM:486682,IDFM:C01852,Gare de Lyon - Charolais (Hall 2 - Voie 23)
+IDFM:13176,IDFM:C01852,Gare de Villeneuve-Saint-Georges
+IDFM:471352,IDFM:C01852,Gare de Vigneux-sur-Seine
+IDFM:471564,IDFM:C01852,Juvisy Gare routière Mairie
+IDFM:3561,IDFM:C01852,Gare de Viry-Châtillon
+IDFM:472097,IDFM:C01852,Gare de Grigny Centre
+IDFM:3740,IDFM:C01852,Gare de Ris-Orangis Bois de l'Epine
+IDFM:8488,IDFM:C01852,Gare du Bras de Fer
+IDFM:21532,IDFM:C01852,Gare de Corbeil-Essonnes Zola
+IDFM:monomodalStopPlace:47187,IDFM:C01730,Verneuil-l'Étang
+IDFM:monomodalStopPlace:47184,IDFM:C01730,Mormant
+IDFM:monomodalStopPlace:47158,IDFM:C01730,Nangis
+IDFM:monomodalStopPlace:47914,IDFM:C01730,Longueville
+IDFM:monomodalStopPlace:47171,IDFM:C01730,Sainte-Colombe Septveilles
+IDFM:monomodalStopPlace:47174,IDFM:C01730,Champbenoist Poigny
+IDFM:monomodalStopPlace:47181,IDFM:C01730,Provins
+IDFM:monomodalStopPlace:43069,IDFM:C01739,Asnières-sur-Seine
+IDFM:monomodalStopPlace:51238,IDFM:C01739,Bois-Colombes
+IDFM:monomodalStopPlace:43113,IDFM:C01739,Colombes
+IDFM:monomodalStopPlace:43236,IDFM:C01739,Le Stade
+IDFM:monomodalStopPlace:43189,IDFM:C01739,Sannois
+IDFM:monomodalStopPlace:47898,IDFM:C01739,Ermont - Eaubonne
+IDFM:472680,IDFM:C01851,Gare de Savigny-sur-Orge RER
+IDFM:472784,IDFM:C01851,Gare de Sainte Geneviève des Bois
+IDFM:2279,IDFM:C01851,Gare de Saint-Michel-sur-Orge
+IDFM:monomodalStopPlace:473049,IDFM:C01851,Gare de Brétigny (Place)
+IDFM:492027,IDFM:C01851,Gare de Marolles Centre Commercial
+IDFM:11791,IDFM:C01851,Gare de Bouray
+IDFM:11803,IDFM:C01851,Gare de Lardy
+IDFM:472777,IDFM:C01851,Chamarande
+IDFM:3087,IDFM:C01851,Gare d'Etrechy
+IDFM:2759,IDFM:C01851,Gare d'Étampes
+IDFM:471752,IDFM:C01851,Saint-Martin d'Étampes
+IDFM:411300,IDFM:C01852,Gare de Maisons Alfort Alfortville
+IDFM:monomodalStopPlace:473626,IDFM:C01852,Les Juilliottes - Métro
+IDFM:28794,IDFM:C01852,Le Vert de Maisons RER
+IDFM:35831,IDFM:C01852,Gare Pompadour
+IDFM:472431,IDFM:C01852,Villeneuve Triage
+IDFM:monomodalStopPlace:43238,IDFM:C02370,Gare Montparnasse
+IDFM:monomodalStopPlace:411492,IDFM:C02370,Dreux
+IDFM:monomodalStopPlace:46801,IDFM:C01739,Boissy-l'Aillerie
+IDFM:monomodalStopPlace:51494,IDFM:C01739,Osny
+IDFM:monomodalStopPlace:44411,IDFM:C01739,Pontoise
+IDFM:monomodalStopPlace:44787,IDFM:C01727,Rungis la Fraternelle
+IDFM:monomodalStopPlace:46035,IDFM:C01727,Chemin d'Antony
+IDFM:monomodalStopPlace:47940,IDFM:C01727,Massy - Verrières
+IDFM:monomodalStopPlace:58774,IDFM:C01727,Massy - Palaiseau
+IDFM:monomodalStopPlace:47967,IDFM:C01728,Vosves
+IDFM:monomodalStopPlace:45763,IDFM:C01728,Boissise-le-Roi
+IDFM:monomodalStopPlace:45812,IDFM:C01728,Ponthierry - Pringy
+IDFM:monomodalStopPlace:45814,IDFM:C01728,Saint-Fargeau
+IDFM:monomodalStopPlace:45824,IDFM:C01728,Le Coudray-Montceaux
+IDFM:monomodalStopPlace:45820,IDFM:C01728,Le Plessis Chenet
+IDFM:monomodalStopPlace:47904,IDFM:C01728,Villabé
+IDFM:monomodalStopPlace:45759,IDFM:C01728,Essonnes Robinson
+IDFM:monomodalStopPlace:45804,IDFM:C01731,Livry-sur-Seine
+IDFM:monomodalStopPlace:43107,IDFM:C01731,Chartrettes
+IDFM:monomodalStopPlace:43123,IDFM:C01731,Fontaine-le-Port
+IDFM:monomodalStopPlace:47145,IDFM:C01731,Héricy
+IDFM:monomodalStopPlace:47136,IDFM:C01731,Vulaines-sur-Seine - Samoreau
+IDFM:monomodalStopPlace:43106,IDFM:C01731,Champagne-sur-Seine
+IDFM:monomodalStopPlace:43218,IDFM:C01731,Vernou-sur-Seine
+IDFM:monomodalStopPlace:43144,IDFM:C01731,La Grande-Paroisse
+IDFM:monomodalStopPlace:47910,IDFM:C01731,Montereau
+IDFM:monomodalStopPlace:411485,IDFM:C01728,Malesherbes
+IDFM:monomodalStopPlace:43092,IDFM:C01728,Boigneville
+IDFM:monomodalStopPlace:43102,IDFM:C01728,Buno - Gironville
+IDFM:monomodalStopPlace:43156,IDFM:C01728,Maisse
+IDFM:monomodalStopPlace:47895,IDFM:C01728,Boutigny
+IDFM:monomodalStopPlace:43142,IDFM:C01728,La Ferté-Alais
+IDFM:monomodalStopPlace:43087,IDFM:C01728,Ballancourt
+IDFM:monomodalStopPlace:47899,IDFM:C01728,Mennecy
+IDFM:monomodalStopPlace:45761,IDFM:C01728,Moulin Galant
+IDFM:monomodalStopPlace:43079,IDFM:C01739,Éragny - Neuville
+IDFM:monomodalStopPlace:47955,IDFM:C01739,Saint-Ouen-l'Aumône Quartier de l'Église
+IDFM:monomodalStopPlace:59301,IDFM:C01739,Gisors
+IDFM:monomodalStopPlace:411338,IDFM:C01739,Trie-Château
+IDFM:monomodalStopPlace:411345,IDFM:C01739,Chaumont-en-Vexin
+IDFM:monomodalStopPlace:411342,IDFM:C01739,Liancourt-Saint-Pierre
+IDFM:monomodalStopPlace:411348,IDFM:C01739,Lavilletertre
+IDFM:monomodalStopPlace:47930,IDFM:C01739,Chars
+IDFM:monomodalStopPlace:47949,IDFM:C01739,Santeuil - Le Perchay
+IDFM:monomodalStopPlace:47922,IDFM:C01739,Us
+IDFM:monomodalStopPlace:44161,IDFM:C01739,Montgeroult - Courcelles
+IDFM:488016,IDFM:C01852,Gare Du Nord
+IDFM:470914,IDFM:C01852,Goussainville
+IDFM:38013,IDFM:C01852,Mairie / Les Noues
+IDFM:419756,IDFM:C01852,Gare de Louvres
+IDFM:471409,IDFM:C01852,Survilliers - Fosses
+IDFM:471573,IDFM:C01852,La Borne Blanche
+IDFM:470917,IDFM:C01852,Orry-la-Ville - Coye
+IDFM:470957,IDFM:C01852,Gare de Chantilly - Gouvieux
+IDFM:471128,IDFM:C01852,Creil
+IDFM:471957,IDFM:C01747,Château-Thierry
+IDFM:3835,IDFM:C01852,Gare Ris-Orangis Val de Ris
+IDFM:3813,IDFM:C01852,Champs Elysées - Grand Bourg
+IDFM:480393,IDFM:C01852,Évry Val de Seine
+IDFM:470800,IDFM:C01746,Persan - Beaumont
+IDFM:monomodalStopPlace:43072,IDFM:C01857,Gare d'Austerlitz
+IDFM:470824,IDFM:C01857,Étampes
+IDFM:471199,IDFM:C01857,Guillerval
+IDFM:471205,IDFM:C01857,Monnerville
+IDFM:472379,IDFM:C01857,Angerville
+IDFM:471890,IDFM:C01744,La Villette Saint-Prest
+IDFM:471066,IDFM:C01744,Jouy
+IDFM:471949,IDFM:C01744,Saint-Piat
+IDFM:472093,IDFM:C01744,Gazeran
+IDFM:4954,IDFM:C01841,Eglise / Trilport
+IDFM:26958,IDFM:C01842,La Plaine - Stade de France RER
+IDFM:26998,IDFM:C01842,Place de la Barre
+IDFM:14403,IDFM:C01842,Gare de Champ de Courses d'Enghien
+IDFM:5251,IDFM:C01842,Gare de Cernay
+IDFM:411277,IDFM:C01842,Gare de Franconville
+IDFM:35109,IDFM:C01842,Gare de Montigny - Beauchamp
+IDFM:5391,IDFM:C01842,Gare de Pierrelaye
+IDFM:5540,IDFM:C01842,Gare de Liesse - Quai F
+IDFM:8645,IDFM:C01842,Mairie / Saint-Ouen-l'Aumône
+IDFM:422956,IDFM:C01842,Gare de Pontoise
+IDFM:monomodalStopPlace:411372,IDFM:C01730,La Ferté-Milon
+IDFM:monomodalStopPlace:411375,IDFM:C01730,Mareuil-sur-Ourcq
+IDFM:monomodalStopPlace:47491,IDFM:C01730,Crouy-sur-Ourcq
+IDFM:monomodalStopPlace:47486,IDFM:C01730,Lizy-sur-Ourcq
+IDFM:monomodalStopPlace:47484,IDFM:C01730,Isles - Armentières - Congis
+IDFM:472520,IDFM:C01841,Gare de l'Est
+IDFM:36207,IDFM:C01841,Gare SNCF Quai 4
+IDFM:490992,IDFM:C01841,Gare de Champbenoist Poigny
+IDFM:472217,IDFM:C01748,Mantes-la-Jolie
+IDFM:471822,IDFM:C01746,Beauvais
+IDFM:472945,IDFM:C01748,Rosny-sur-Seine
+IDFM:470812,IDFM:C01748,Bonnières
+IDFM:472737,IDFM:C01744,Versailles Chantiers
+IDFM:472483,IDFM:C01744,Rambouillet
+IDFM:473004,IDFM:C01744,Épernon
+IDFM:471383,IDFM:C01744,Maintenon
+IDFM:471084,IDFM:C01744,Chartres
+IDFM:34333,IDFM:C01840,Gare de Sèvres - Ville d'Avray
+IDFM:24920,IDFM:C01840,Gare de Saint-Cloud
+IDFM:25498,IDFM:C01840,Gare du Mont-Valérien
+IDFM:39349,IDFM:C01840,Gare de Puteaux
+IDFM:486682,IDFM:C01848,Gare de Lyon - Charolais (Hall 2 - Voie 23)
+IDFM:411266,IDFM:C01848,Melun
+IDFM:15834,IDFM:C01848,Gare de Montereau Quai 11
+IDFM:monomodalStopPlace:43134,IDFM:C01857,Guillerval
+IDFM:monomodalStopPlace:43165,IDFM:C01857,Monnerville
+IDFM:2824,IDFM:C01851,Salvador Allendé / La Norville - Saint-Germain-lès-Arpajon
+IDFM:2876,IDFM:C01851,Gare Route d'Égly / Arpajon
+IDFM:18739,IDFM:C01851,Gare d'Égly
+IDFM:2919,IDFM:C01851,Gare de Breuillet - Bruyères-le-Châtel
+IDFM:3646,IDFM:C01851,Gare de Breuillet Village
+IDFM:421997,IDFM:C01851,Gare de Saint-Chéron
+IDFM:3464,IDFM:C01851,Gare de Sermaise
+IDFM:2750,IDFM:C01851,Gare de Dourdan
+IDFM:472407,IDFM:C01744,Versailles Chantiers
+IDFM:472731,IDFM:C01744,Saint-Quentin en Yvelines - Montigny-le-Bretonneux
+IDFM:471264,IDFM:C01744,Gazeran
+IDFM:472678,IDFM:C01744,Saint-Piat
+IDFM:471320,IDFM:C01744,Jouy
+IDFM:471097,IDFM:C01744,La Villette Saint-Prest
+IDFM:472057,IDFM:C01747,La Ferté-sous-Jouarre
+IDFM:17404,IDFM:C01852,Gare de Villeneuve-Saint-Georges
+IDFM:17234,IDFM:C01852,Villeneuve Triage
+IDFM:41804,IDFM:C01852,Le Vert de Maisons RER
+IDFM:40031,IDFM:C01852,Gare de Lyon - Van Gogh
+IDFM:471650,IDFM:C01744,Paris Montparnasse
+IDFM:471787,IDFM:C01747,Longueville
+IDFM:monomodalStopPlace:479035,IDFM:C01745,Paris-Bercy Bourgogne - Pays d'Auvergne
+IDFM:471308,IDFM:C01745,Joigny
+IDFM:472924,IDFM:C01745,Laroche - Migennes
+IDFM:472386,IDFM:C01747,La Ferté-sous-Jouarre
+IDFM:470860,IDFM:C02375,Mantes-la-Jolie
+IDFM:471174,IDFM:C02375,Bréval
+IDFM:471477,IDFM:C02375,Bueil
+IDFM:monomodalStopPlace:47953,IDFM:C01731,Saint-Mammès
+IDFM:24919,IDFM:C01847,Gare de Saint-Cloud
+IDFM:35989,IDFM:C01847,Gare de Sèvres - Ville d'Avray
+IDFM:10241,IDFM:C01847,Gare de Chaville Rive Droite
+IDFM:25583,IDFM:C01847,Gabriel Péri / Viroflay Rive Gauche - Droite
+IDFM:4217,IDFM:C01847,Gare de Montreuil
+IDFM:480327,IDFM:C01847,Gare de Versailles - Rive Droite
+IDFM:470928,IDFM:C02375,Bueil
+IDFM:471056,IDFM:C02375,Bréval
+IDFM:472625,IDFM:C02375,Mantes-la-Jolie
+IDFM:17378,IDFM:C01852,Gare de Montgeron-Crosne
+IDFM:17288,IDFM:C01852,Gare de Yerres
+IDFM:17365,IDFM:C01852,Gare de Brunoy
+IDFM:13166,IDFM:C01852,Gare de Boussy Saint-Antoine
+IDFM:472462,IDFM:C01852,Gare de Combs-la-Ville Quincy
+IDFM:33519,IDFM:C01852,Gare de Lieusaint Moissy
+IDFM:33547,IDFM:C01852,Gare de Savigny Nandy
+IDFM:33245,IDFM:C01852,Cesson Gare
+IDFM:30965,IDFM:C01852,Gare du Mée
+IDFM:411266,IDFM:C01852,Melun
+IDFM:486176,IDFM:C01852,Stade de France Saint-Denis
+IDFM:494271,IDFM:C01852,Saint-Denis
+IDFM:25609,IDFM:C01852,Garges - Sarcelles RER
+IDFM:471466,IDFM:C01852,Villiers-le-Bel - Gonesse - Arnouville
+IDFM:470761,IDFM:C02375,Mantes-la-Jolie
+IDFM:37418,IDFM:C01853,Bobigny - Pablo Picasso
+IDFM:27545,IDFM:C01853,Noisy-le-Sec RER
+IDFM:36266,IDFM:C01853,Varsovie / Bondy
+IDFM:19014,IDFM:C01853,Gare du Raincy Villemomble Montfermeil
+IDFM:36432,IDFM:C01853,Gagny RER
+IDFM:26099,IDFM:C01853,La Mare / Le Chénay
+IDFM:424467,IDFM:C01853,Chelles - Gournay RER
+IDFM:478447,IDFM:C01853,Les Yvris Noisy-le-Grand RER
+IDFM:472739,IDFM:C01853,Gare de Pontault (Place Beilstein)
+IDFM:463362,IDFM:C01853,Gare de Roissy-en-Brie
+IDFM:482109,IDFM:C01853,Gare d'Ozoir-la-Ferrière
+IDFM:16317,IDFM:C01853,Gare de Gretz-Armainvilliers
+IDFM:16329,IDFM:C01853,Gare de Tournan
+IDFM:8234,IDFM:C01853,La Mare / Le Chénay
+IDFM:36431,IDFM:C01853,Gagny RER
+IDFM:27825,IDFM:C01853,Varsovie / Bondy
+IDFM:26157,IDFM:C01853,Noisy-le-Sec RER
+IDFM:37454,IDFM:C01853,Pantin RER - Mairie
+IDFM:427757,IDFM:C01853,Rosa Parks
+IDFM:28632,IDFM:C01853,Verdun / Paris Est
+IDFM:421757,IDFM:C01853,Rosny-sous-Bois RER
+IDFM:39521,IDFM:C01853,Les Boullereaux - Champigny RER
+IDFM:7685,IDFM:C01846,Gare de Sartrouville
+IDFM:471795,IDFM:C01846,Parvis Gare / Poissy
+IDFM:472779,IDFM:C01846,Sablons
+IDFM:13588,IDFM:C01846,Vigne Blanche
+IDFM:471176,IDFM:C01846,Gare des Mureaux (A1)
+IDFM:32426,IDFM:C01846,Aubergenville Elisabethville
+IDFM:18304,IDFM:C01846,Gare d'Epône Mézières
+IDFM:13656,IDFM:C01846,Calmette / Mantes Station
+IDFM:17896,IDFM:C01846,Gare Routière de Mantes-la-Ville - Quai 21
+IDFM:471958,IDFM:C02375,Mantes-la-Jolie
+IDFM:4218,IDFM:C01847,Gare de Montreuil
+IDFM:472767,IDFM:C01847,Gabriel Péri / Viroflay Rive Gauche - Droite
+IDFM:477737,IDFM:C01847,Gare de Sèvres - Ville d'Avray
+IDFM:24920,IDFM:C01847,Gare de Saint-Cloud
+IDFM:490942,IDFM:C01847,Le Val d'Or
+IDFM:25498,IDFM:C01847,Gare du Mont-Valérien
+IDFM:39349,IDFM:C01847,Gare de Puteaux
+IDFM:29239,IDFM:C01847,La Défense (Calder - Miro)
+IDFM:24327,IDFM:C01847,Gare de Courbevoie
+IDFM:8082,IDFM:C01847,Place de Belgique / Bécon les Bruyères
+IDFM:424724,IDFM:C01847,Rue de la Station / Asnières-sur-Seine
+IDFM:420782,IDFM:C01847,Gare de Clichy - Levallois
+IDFM:27476,IDFM:C01847,Pont Cardinet
+IDFM:28984,IDFM:C01847,Gare Saint-Lazare
+IDFM:13455,IDFM:C01846,Place Verte / Villennes-sur-Seine
+IDFM:13470,IDFM:C01846,Jean Jaurès - Vernouillet
+IDFM:425619,IDFM:C01846,Gare de Vernouillet-Verneuil (2A)
+IDFM:13472,IDFM:C01846,Mairie
+IDFM:13594,IDFM:C01846,Gare des Clairières de Verneuil
+IDFM:471404,IDFM:C01746,Beauvais
+IDFM:472271,IDFM:C01863,Crépy-en-Valois
+IDFM:472648,IDFM:C01863,Dammartin - Juilly - Saint-Mard
+IDFM:monomodalStopPlace:462394,IDFM:C01863,Gare du Nord
+IDFM:monomodalStopPlace:462394,IDFM:C01738,Gare du Nord
+IDFM:monomodalStopPlace:43071,IDFM:C01738,Aulnay-sous-Bois
+IDFM:monomodalStopPlace:43164,IDFM:C01738,Mitry - Claye
+IDFM:monomodalStopPlace:46731,IDFM:C01738,Compans
+IDFM:monomodalStopPlace:47960,IDFM:C01738,Thieux - Nantouillet
+IDFM:monomodalStopPlace:46736,IDFM:C01738,Dammartin - Juilly - Saint-Mard
+IDFM:monomodalStopPlace:411405,IDFM:C01738,Le Plessis-Belleville
+IDFM:monomodalStopPlace:411390,IDFM:C01738,Nanteuil-le-Haudouin
+IDFM:monomodalStopPlace:411387,IDFM:C01738,Ormoy-Villers
+IDFM:monomodalStopPlace:411396,IDFM:C01738,Crépy-en-Valois
+IDFM:472064,IDFM:C01857,Étampes
+IDFM:471001,IDFM:C01857,Dourdan
+IDFM:monomodalStopPlace:59049,IDFM:C01857,Auneau
+IDFM:monomodalStopPlace:411449,IDFM:C01857,Voves
+IDFM:monomodalStopPlace:411446,IDFM:C01857,Bonneval
+IDFM:monomodalStopPlace:411443,IDFM:C01857,Châteaudun
+IDFM:472965,IDFM:C01857,Angerville
+IDFM:472184,IDFM:C01857,Monnerville
+IDFM:471363,IDFM:C01857,Guillerval
+IDFM:471897,IDFM:C01857,Étampes
+IDFM:471744,IDFM:C01857,Dourdan
+IDFM:494082,IDFM:C01852,Melun
+IDFM:20009,IDFM:C01853,Gare de Pontault (Place Beilstein)
+IDFM:483852,IDFM:C01853,Les Yvris Noisy-le-Grand
+IDFM:monomodalStopPlace:411482,IDFM:C02368,Montargis
+IDFM:471550,IDFM:C02368,Nemours - Saint-Pierre
+IDFM:monomodalStopPlace:479035,IDFM:C02368,Paris-Bercy Bourgogne - Pays d'Auvergne
+IDFM:471867,IDFM:C02368,Nemours - Saint-Pierre
+IDFM:494082,IDFM:C01848,Melun
+IDFM:30520,IDFM:C01848,Gare de Bois le Roi
+IDFM:488003,IDFM:C01848,"Gare de Fontainebleau, Avon (Quai 7)"
+IDFM:491415,IDFM:C01848,Thomery
+IDFM:33956,IDFM:C01848,Gare Morêt / Veneux-les-Sablons
+IDFM:471353,IDFM:C01848,Saint-Mammès
+IDFM:472290,IDFM:C01863,Crépy-en-Valois
+IDFM:470808,IDFM:C01863,Dammartin - Juilly - Saint-Mard
+IDFM:472518,IDFM:C01863,Le Plessis-Belleville
+IDFM:472571,IDFM:C01863,Nanteuil-le-Haudouin
+IDFM:472742,IDFM:C01745,Joigny
+IDFM:491411,IDFM:C01852,Gare du Nord
+IDFM:16215,IDFM:C01852,Gare de Lieusaint Moissy
+IDFM:471831,IDFM:C01852,Gare de Viry-Châtillon
+IDFM:491550,IDFM:C01852,La Borne Blanche
+IDFM:488614,IDFM:C01852,Les Noues
+IDFM:25903,IDFM:C01852,Les Juilliottes - Métro
+IDFM:37933,IDFM:C01842,Gare de Deuil - Montmagny
+IDFM:14260,IDFM:C01842,Gare d'Écouen Ézanville
+IDFM:491976,IDFM:C01842,Gare de Domont
+IDFM:11256,IDFM:C01842,Gare de Bouffémont Moisselles
+IDFM:9352,IDFM:C01842,Gare de Montsoult-Maffliers
+IDFM:472253,IDFM:C01842,Gare de Presles-Courcelles
+IDFM:472735,IDFM:C01842,Nointel - Mours
+IDFM:491792,IDFM:C01844,Mitry - Claye
+IDFM:39056,IDFM:C01844,Maison des Associations / Compans
+IDFM:486882,IDFM:C01844,Thieux - Nantouillet
+IDFM:473128,IDFM:C01844,Gare de Dammartin Juilly Saint Mard
+IDFM:471253,IDFM:C01844,Le Plessis-Belleville
+IDFM:471281,IDFM:C01844,Nanteuil-le-Haudouin
+IDFM:472988,IDFM:C01844,Ormoy-Villers
+IDFM:417863,IDFM:C01844,Gare de Crépy-en-Valois
+IDFM:18676,IDFM:C01846,Place de l'Europe / Mantes Station
+IDFM:13456,IDFM:C01846,Place Verte / Villennes-sur-Seine
+IDFM:427044,IDFM:C01846,Parvis Gare / Poissy
+IDFM:480704,IDFM:C01846,Gare de Maisons-Laffitte
+IDFM:471014,IDFM:C01846,Gare de Houilles - Carrières-sur-Seine
+IDFM:423185,IDFM:C01846,Nanterre - Université RER
+IDFM:26973,IDFM:C01846,Gare de La Garenne-Colombes
+IDFM:36815,IDFM:C01846,Rue de l'Aigle / Les Vallées
+IDFM:8082,IDFM:C01846,Place de Belgique / Bécon les Bruyères
+IDFM:424724,IDFM:C01846,Rue de la Station / Asnières-sur-Seine
+IDFM:420782,IDFM:C01846,Gare de Clichy - Levallois
+IDFM:27476,IDFM:C01846,Pont Cardinet
+IDFM:28984,IDFM:C01846,Gare Saint-Lazare
+IDFM:34790,IDFM:C01846,Place Coutisson
+IDFM:23054,IDFM:C01846,Gare de Conflans Fin d'Oise
+IDFM:13875,IDFM:C01846,Viaduc / Maurecourt
+IDFM:472298,IDFM:C01846,Andrésy
+IDFM:420877,IDFM:C01846,Gare de Chanteloup-les-Vignes
+IDFM:13565,IDFM:C01846,Senet / Triel-sur-Seine
+IDFM:32899,IDFM:C01846,Mairie / Vaux-sur-Seine
+IDFM:13881,IDFM:C01846,Boulevard Thiers - Thun le Paradis
+IDFM:13806,IDFM:C01846,Cacao Barry / Meulan Hardricourt
+IDFM:13835,IDFM:C01846,Carpe qui tête / Juziers
+IDFM:13798,IDFM:C01846,Mairie / Gargenville
+IDFM:13816,IDFM:C01846,Lavoir / Issou - Porcheville
+IDFM:18631,IDFM:C01846,Pôle Lafarge / Limay
+IDFM:471369,IDFM:C01848,Thomery
+IDFM:40031,IDFM:C01848,Gare de Lyon - Van Gogh
+IDFM:471122,IDFM:C01848,Montargis
+IDFM:418715,IDFM:C01848,Gare de Ferrières - Fontenay
+IDFM:471283,IDFM:C01848,Dordives
+IDFM:33933,IDFM:C01848,Gare de Souppes-sur-Loing Parvis
+IDFM:33553,IDFM:C01848,Gare de Bagneaux-sur-Loing
+IDFM:470816,IDFM:C01848,Nemours - Saint-Pierre
+IDFM:33584,IDFM:C01848,Gare Bourron
+IDFM:492142,IDFM:C01848,Montigny-sur-Loing
+IDFM:472421,IDFM:C01848,Montigny-sur-Loing
+IDFM:411260,IDFM:C01851,Ablon
+IDFM:423887,IDFM:C01851,Gare de Villeneuve-le-Roi
+IDFM:22921,IDFM:C01851,Choisy-le-Roi RER
+IDFM:36151,IDFM:C01851,Les Ardoines RER
+IDFM:35253,IDFM:C01851,Gare Place
+IDFM:492146,IDFM:C01851,Chamarande
+IDFM:411622,IDFM:C01851,Gare de Marolles Centre Commercial
+IDFM:30023,IDFM:C01851,Gare de Savigny-sur-Orge RER
+IDFM:471710,IDFM:C01851,Gare de Dourdan
+IDFM:3465,IDFM:C01851,Gare de Sermaise
+IDFM:2921,IDFM:C01851,Gare de Breuillet Village
+IDFM:2877,IDFM:C01851,Gare Route d'Égly / Arpajon
+IDFM:472638,IDFM:C01851,La Norville - Saint-Germain-lès-Arpajon
+IDFM:3739,IDFM:C01852,Gare de Ris-Orangis Bois de l'Epine
+IDFM:3823,IDFM:C01852,Gare de Grigny Centre
+IDFM:471553,IDFM:C01748,Bonnières
+IDFM:471422,IDFM:C01748,Rosny-sur-Seine
+IDFM:471399,IDFM:C01744,Rambouillet
+IDFM:6755,IDFM:C01841,Gare de Verneuil-l'Etang
+IDFM:41685,IDFM:C01841,Gare de Mormant
+IDFM:9706,IDFM:C01841,Gare SNCF / Nangis
+IDFM:19681,IDFM:C01841,Gare de Longueville
+IDFM:471115,IDFM:C01841,Sainte-Colombe Septveilles / Place du Général de Gaulle
+IDFM:491253,IDFM:C01841,Gare de Champbenoist Poigny
+IDFM:41519,IDFM:C01845,Gare Montparnasse
+IDFM:42038,IDFM:C01845,Gare de Vanves - Malakoff
+IDFM:490715,IDFM:C01845,Clamart
+IDFM:471413,IDFM:C01845,Meudon
+IDFM:37228,IDFM:C01845,Gare de Bellevue
+IDFM:40806,IDFM:C01845,Gare de Sèvres - Rive Gauche
+IDFM:8109,IDFM:C01845,Gare de Chaville Rive Gauche
+IDFM:25583,IDFM:C01845,Gabriel Péri / Viroflay Rive Gauche - Droite
+IDFM:477079,IDFM:C01845,Gare routière de Versailles Chantiers - Quai I
+IDFM:monomodalStopPlace:473109,IDFM:C01739,Maisons-Laffitte
+IDFM:monomodalStopPlace:43191,IDFM:C01739,Sartrouville
+IDFM:471471,IDFM:C01745,Laroche - Migennes
+IDFM:483833,IDFM:C01841,Sainte-Colombe Septveilles / Place du Général de Gaulle
+IDFM:41684,IDFM:C01841,Gare de Mormant
+IDFM:472407,IDFM:C02370,Versailles Chantiers
+IDFM:472104,IDFM:C02370,Versailles Chantiers
+IDFM:6173,IDFM:C01841,Gare de Coulommiers
+IDFM:472416,IDFM:C01745,Champagne-sur-Seine
+IDFM:472979,IDFM:C01745,Montereau
+IDFM:472765,IDFM:C01747,Longueville
+IDFM:471856,IDFM:C01747,Paris Est
+IDFM:471709,IDFM:C01746,Beauvais
+IDFM:monomodalStopPlace:411378,IDFM:C01747,Château-Thierry
+IDFM:486935,IDFM:C01841,Mouroux
+IDFM:6264,IDFM:C01841,Gare SNCF
+IDFM:9331,IDFM:C01841,Bellevue
+IDFM:472311,IDFM:C01841,Mortcerf
+IDFM:16332,IDFM:C01841,Gare de Marles-en-Brie
+IDFM:16329,IDFM:C01841,Gare de Tournan
+IDFM:9330,IDFM:C01841,Bellevue
+IDFM:472013,IDFM:C01748,Paris Saint-Lazare
+IDFM:monomodalStopPlace:462394,IDFM:C02372,Gare du Nord
+IDFM:472060,IDFM:C02372,Creil
+IDFM:471905,IDFM:C02372,Creil
+IDFM:monomodalStopPlace:411428,IDFM:C02372,Chantilly - Gouvieux
+IDFM:472016,IDFM:C02372,Orry-la-Ville - Coye
+IDFM:473009,IDFM:C02372,Creil
+IDFM:472051,IDFM:C02372,Creil
+IDFM:471280,IDFM:C02372,Orry-la-Ville - Coye
+IDFM:471807,IDFM:C02372,Chantilly - Gouvieux
+IDFM:472766,IDFM:C02372,Creil
+IDFM:472030,IDFM:C02372,Paris Gare du Nord
+IDFM:monomodalStopPlace:470519,IDFM:C01729,Gare de l'Est
+IDFM:470817,IDFM:C02372,Paris Gare du Nord
+IDFM:472861,IDFM:C02372,Paris Gare du Nord
+IDFM:471046,IDFM:C01746,Beauvais
+IDFM:471186,IDFM:C01746,Paris Gare du Nord
+IDFM:470760,IDFM:C01747,Château-Thierry
+IDFM:472102,IDFM:C01748,Paris Saint-Lazare
+IDFM:472325,IDFM:C01744,Paris Montparnasse
+IDFM:472570,IDFM:C01857,Paris Austerlitz
+IDFM:479034,IDFM:C02368,Paris Bercy Bourgogne - Pays d'Auvergne
+IDFM:monomodalStopPlace:43219,IDFM:C02370,Versailles Chantiers
+IDFM:472306,IDFM:C02370,Dreux
+IDFM:472308,IDFM:C02370,Paris Montparnasse
+IDFM:472013,IDFM:C02375,Paris Saint-Lazare
+IDFM:472344,IDFM:C01857,Paris Austerlitz
+IDFM:monomodalStopPlace:59302,IDFM:C01744,Maintenon
+IDFM:472151,IDFM:C01844,Thieux - Nantouillet
+IDFM:monomodalStopPlace:43219,IDFM:C01744,Versailles Chantiers
+IDFM:monomodalStopPlace:427870,IDFM:C01744,Rambouillet
+IDFM:monomodalStopPlace:46832,IDFM:C01744,Gazeran
+IDFM:monomodalStopPlace:411511,IDFM:C01744,Épernon
+IDFM:monomodalStopPlace:411501,IDFM:C01744,Saint-Piat
+IDFM:monomodalStopPlace:411498,IDFM:C01744,Jouy
+IDFM:monomodalStopPlace:411504,IDFM:C01744,La Villette Saint-Prest
+IDFM:monomodalStopPlace:411507,IDFM:C01744,Chartres
+IDFM:monomodalStopPlace:461504,IDFM:C01744,Saint-Quentin en Yvelines - Montigny-le-Bretonneux
+IDFM:monomodalStopPlace:47910,IDFM:C01745,Montereau
+IDFM:monomodalStopPlace:43106,IDFM:C01745,Champagne-sur-Seine
+IDFM:monomodalStopPlace:411317,IDFM:C01746,Beauvais
+IDFM:monomodalStopPlace:43178,IDFM:C01746,Persan - Beaumont
+IDFM:monomodalStopPlace:47914,IDFM:C01747,Longueville
+IDFM:monomodalStopPlace:43246,IDFM:C01747,La Ferté-sous-Jouarre
+IDFM:monomodalStopPlace:43157,IDFM:C01748,Mantes-la-Jolie
+IDFM:monomodalStopPlace:479059,IDFM:C01748,Rosny-sur-Seine
+IDFM:monomodalStopPlace:46984,IDFM:C01748,Bonnières
+IDFM:monomodalStopPlace:43080,IDFM:C01857,Étampes
+IDFM:monomodalStopPlace:47917,IDFM:C01857,Angerville
+IDFM:monomodalStopPlace:43121,IDFM:C01857,Dourdan
+IDFM:monomodalStopPlace:46736,IDFM:C01863,Dammartin - Juilly - Saint-Mard
+IDFM:monomodalStopPlace:411396,IDFM:C01863,Crépy-en-Valois
+IDFM:monomodalStopPlace:43245,IDFM:C02368,Nemours-Saint-Pierre
+IDFM:monomodalStopPlace:473384,IDFM:C01846,Gare d'Issou - Porcheville
+IDFM:monomodalStopPlace:54318,IDFM:C01846,Pôle Lafarge / Limay
+IDFM:monomodalStopPlace:44381,IDFM:C01846,Mantes Station / Calmette / Place de l'Europe
+IDFM:monomodalStopPlace:43244,IDFM:C01846,Gare Routière Mantes-la-Ville (Quai 21-31)
+IDFM:472733,IDFM:C01744,Chartres
+IDFM:471802,IDFM:C01744,Chartres
+IDFM:471043,IDFM:C01744,Chartres
+IDFM:471220,IDFM:C01745,Montereau
+IDFM:471389,IDFM:C02370,Versailles Chantiers
+IDFM:monomodalStopPlace:43211,IDFM:C01729,Vaires - Torcy
+IDFM:monomodalStopPlace:471031,IDFM:C01851,Paris Austerlitz
+IDFM:monomodalStopPlace:473115,IDFM:C01851,Bibliothèque François Mitterrand
+IDFM:monomodalStopPlace:48097,IDFM:C01851,Salvador Allende / La Norville - Saint-Germain-lès-Arpajon
+IDFM:monomodalStopPlace:59352,IDFM:C01851,Gare Route d'Égly / Arpajon
+IDFM:monomodalStopPlace:473048,IDFM:C01851,Gare d'Égly
+IDFM:monomodalStopPlace:473047,IDFM:C01851,Gare de Breuillet - Bruyères-le-Châtel
+IDFM:monomodalStopPlace:473046,IDFM:C01851,Gare de Breuillet Village
+IDFM:monomodalStopPlace:473045,IDFM:C01851,Gare de Saint-Chéron
+IDFM:monomodalStopPlace:473062,IDFM:C01851,Gare de Sermaise
+IDFM:monomodalStopPlace:473044,IDFM:C01851,Gare de Dourdan
+IDFM:monomodalStopPlace:47102,IDFM:C01851,Gare de Marolles-en-Hurepoix Centre Commercial
+IDFM:monomodalStopPlace:473152,IDFM:C01851,Gare de Bouray
+IDFM:monomodalStopPlace:473321,IDFM:C01851,Gare de Lardy
+IDFM:monomodalStopPlace:472778,IDFM:C01851,Chamarande
+IDFM:monomodalStopPlace:473373,IDFM:C01851,Gare d'Etrechy
+IDFM:monomodalStopPlace:473372,IDFM:C01851,Gare d'Étampes
+IDFM:monomodalStopPlace:473541,IDFM:C01851,Gare de Saint-Martin d'Étampes
+IDFM:monomodalStopPlace:473052,IDFM:C01851,Gare de Saint-Michel-sur-Orge
+IDFM:monomodalStopPlace:473055,IDFM:C01851,Gare de Sainte Geneviève des Bois
+IDFM:monomodalStopPlace:473551,IDFM:C01851,Gare de Savigny-sur-Orge RER
+IDFM:monomodalStopPlace:473406,IDFM:C01851,Gare de Juvisy - Gare Routière Condorcet
+IDFM:monomodalStopPlace:473092,IDFM:C01842,Gare d'Ermont-Eaubonne
+IDFM:monomodalStopPlace:473185,IDFM:C01842,Gare de Champ de Courses d'Enghien
+IDFM:monomodalStopPlace:473091,IDFM:C01842,Gare d'Enghien-les-Bains
+IDFM:monomodalStopPlace:43139,IDFM:C01842,Place de la Barre
+IDFM:monomodalStopPlace:491719,IDFM:C01842,Gare de Saint-Denis RER
+IDFM:monomodalStopPlace:58720,IDFM:C01842,La Fayette - Dunkerque / Saint-Quentin / Gare du Nord
+IDFM:monomodalStopPlace:473826,IDFM:C01842,Gare de l'Est (Parvis)
+IDFM:monomodalStopPlace:474204,IDFM:C01852,Gare de Vigneux-sur-Seine
+IDFM:monomodalStopPlace:473387,IDFM:C01852,Gare de Montgeron
+IDFM:monomodalStopPlace:473876,IDFM:C01852,Gare de Yerres
+IDFM:monomodalStopPlace:473036,IDFM:C01852,Gare de Brunoy
+IDFM:monomodalStopPlace:473033,IDFM:C01852,Gare de Boussy Saint-Antoine
+IDFM:monomodalStopPlace:473086,IDFM:C01852,Gare de Combs-la-Ville Quincy
+IDFM:monomodalStopPlace:473520,IDFM:C01852,Gare de Lieusaint Moissy
+IDFM:monomodalStopPlace:473550,IDFM:C01852,Gare de Savigny Nandy
+IDFM:monomodalStopPlace:473058,IDFM:C01852,Gare de Cesson
+IDFM:monomodalStopPlace:473441,IDFM:C01852,Gare du Mée-sur-Seine
+IDFM:monomodalStopPlace:473354,IDFM:C01852,Gare de Melun
+IDFM:monomodalStopPlace:58720,IDFM:C01852,La Fayette - Dunkerque / Saint-Quentin / Gare du Nord
+IDFM:monomodalStopPlace:473576,IDFM:C01852,Stade de France Saint-Denis
+IDFM:monomodalStopPlace:491719,IDFM:C01852,Gare de Saint-Denis RER
+IDFM:monomodalStopPlace:473307,IDFM:C01852,Gare de Garges Sarcelles
+IDFM:monomodalStopPlace:473619,IDFM:C01852,Gare de Villiers-le-Bel Gonesse Arnouville
+IDFM:monomodalStopPlace:473339,IDFM:C01852,Gare de Goussainville
+IDFM:monomodalStopPlace:43931,IDFM:C01852,Mairie / Les Noues
+IDFM:monomodalStopPlace:473521,IDFM:C01852,Gare de Louvres
+IDFM:monomodalStopPlace:473582,IDFM:C01852,Gare de Survilliers Fosses
+IDFM:monomodalStopPlace:491551,IDFM:C01852,La Borne Blanche
+IDFM:monomodalStopPlace:473341,IDFM:C01852,Gare d'Orry-la-Ville - Coye
+IDFM:monomodalStopPlace:470958,IDFM:C01852,Gare de Chantilly - Gouvieux
+IDFM:monomodalStopPlace:473250,IDFM:C01852,Gare de Creil
+IDFM:monomodalStopPlace:473526,IDFM:C01850,Gare de Mitry-Claye
+IDFM:monomodalStopPlace:473615,IDFM:C01850,Gare de Villeparisis Mitry-le-Neuf
+IDFM:monomodalStopPlace:473610,IDFM:C01850,Gare du Vert Galant
+IDFM:monomodalStopPlace:473553,IDFM:C01850,Gare de Sevran-Livry Sud
+IDFM:monomodalStopPlace:58720,IDFM:C01850,La Fayette - Dunkerque / Saint-Quentin / Gare du Nord
+IDFM:monomodalStopPlace:473826,IDFM:C01850,Gare de l'Est (Parvis)
+IDFM:monomodalStopPlace:473322,IDFM:C01850,Gare de Blanc-Mesnil
+IDFM:monomodalStopPlace:473164,IDFM:C01850,Gare de Drancy
+IDFM:monomodalStopPlace:473323,IDFM:C01850,Gare du Bourget
+IDFM:monomodalStopPlace:473413,IDFM:C01850,La Courneuve - Aubervilliers RER
+IDFM:monomodalStopPlace:473425,IDFM:C01850,La Plaine Stade de France
+IDFM:monomodalStopPlace:473851,IDFM:C01850,Gare de Sevran Beaudottes
+IDFM:monomodalStopPlace:473616,IDFM:C01850,Gare de Villepinte
+IDFM:monomodalStopPlace:473345,IDFM:C01850,Gare de Parc des Expositions
+IDFM:monomodalStopPlace:462743,IDFM:C01850,Aéroport CDG 1 (Terminal 3) - Roissypole
+IDFM:monomodalStopPlace:463857,IDFM:C01845,Gare Montparnasse
+IDFM:monomodalStopPlace:477262,IDFM:C01845,Gare routière de Versailles Chantiers
+IDFM:monomodalStopPlace:473546,IDFM:C01845,Saint-Quentin - Gare routière des Prés
+IDFM:monomodalStopPlace:473590,IDFM:C01845,Gare de Trappes
+IDFM:monomodalStopPlace:473427,IDFM:C01845,Gare de La Verrière (Gare routière)
+IDFM:monomodalStopPlace:473258,IDFM:C01845,Gare de Coignières
+IDFM:monomodalStopPlace:471615,IDFM:C01845,Les Essarts-le-Roi
+IDFM:monomodalStopPlace:473450,IDFM:C01845,Gare du Perray-en-Yvelines (all. des Platanes)
+IDFM:monomodalStopPlace:473464,IDFM:C01845,Gare de Rambouillet - Prud'homme
+IDFM:monomodalStopPlace:473597,IDFM:C01845,Gare de Vanves - Malakoff
+IDFM:monomodalStopPlace:473246,IDFM:C01845,Gare de Clamart
+IDFM:monomodalStopPlace:473509,IDFM:C01845,Meudon
+IDFM:monomodalStopPlace:473106,IDFM:C01845,Gare de Bellevue
+IDFM:monomodalStopPlace:412380,IDFM:C01845,Gare de Sèvres - Rive Gauche
+IDFM:monomodalStopPlace:473175,IDFM:C01845,Gare de Chaville Rive Gauche
+IDFM:monomodalStopPlace:43038,IDFM:C01845,Gabriel Péri / Viroflay Rive Gauche - Droite
+IDFM:monomodalStopPlace:43536,IDFM:C01840,La Défense (Calder - Miro)
+IDFM:monomodalStopPlace:473480,IDFM:C01840,Gare de Puteaux
+IDFM:monomodalStopPlace:473577,IDFM:C01840,Gare de Suresnes - Mont Valérien
+IDFM:monomodalStopPlace:473469,IDFM:C01840,Gare de Saint-Cloud
+IDFM:monomodalStopPlace:473578,IDFM:C01840,Gare de Sèvres - Ville d'Avray
+IDFM:monomodalStopPlace:473193,IDFM:C01840,Gare de Chaville Rive Droite
+IDFM:monomodalStopPlace:477262,IDFM:C01840,Gare routière de Versailles Chantiers
+IDFM:monomodalStopPlace:473546,IDFM:C01840,Saint-Quentin - Gare routière des Prés
+IDFM:monomodalStopPlace:473590,IDFM:C01840,Gare de Trappes
+IDFM:monomodalStopPlace:473427,IDFM:C01840,Gare de La Verrière (Gare routière)
+IDFM:monomodalStopPlace:47412,IDFM:C01739,La Garenne-Colombes
+IDFM:monomodalStopPlace:58498,IDFM:C01730,Rosa Parks
+IDFM:monomodalStopPlace:43176,IDFM:C01730,Pantin
+IDFM:monomodalStopPlace:44201,IDFM:C01730,Noisy-le-Sec
+IDFM:monomodalStopPlace:43096,IDFM:C01730,Bondy
+IDFM:monomodalStopPlace:47901,IDFM:C01730,Le Raincy - Villemomble - Montfermeil
+IDFM:monomodalStopPlace:43044,IDFM:C01730,Gagny
+IDFM:monomodalStopPlace:43127,IDFM:C01730,Le Chénay Gagny
+IDFM:monomodalStopPlace:473087,IDFM:C01852,Gare de Corbeil-Essonnes (Rue Emile Zola)
+IDFM:monomodalStopPlace:473183,IDFM:C01852,Gare d'Essonnes Robinson
+IDFM:monomodalStopPlace:473612,IDFM:C01852,Gare de Villabé
+IDFM:monomodalStopPlace:44775,IDFM:C01852,Gabrielle d'Estrées / Rue du Puits
+IDFM:monomodalStopPlace:44929,IDFM:C01852,Terminal David Douillet / Le Coudray-Montceaux
+IDFM:monomodalStopPlace:473533,IDFM:C01852,Gare de Saint Fargeau
+IDFM:monomodalStopPlace:473452,IDFM:C01852,Gare de Ponthierry Pringy
+IDFM:monomodalStopPlace:473122,IDFM:C01852,Gare de Boissise-le-Roi
+IDFM:monomodalStopPlace:55638,IDFM:C01852,Fernand Léger / Vosves
+IDFM:monomodalStopPlace:474205,IDFM:C01852,Gare de Villeneuve Saint Georges
+IDFM:monomodalStopPlace:426987,IDFM:C01852,Gare de Lyon - Van Gogh
+IDFM:monomodalStopPlace:473190,IDFM:C01841,Gare de Château-Thierry
+IDFM:monomodalStopPlace:472251,IDFM:C01841,Chézy-sur-Marne
+IDFM:monomodalStopPlace:473297,IDFM:C01841,Nogent-L'Artaud - Charly
+IDFM:monomodalStopPlace:473211,IDFM:C01841,Gare de Nanteuil - Sâacy
+IDFM:monomodalStopPlace:473420,IDFM:C01841,Gare de La Ferté-sous-Jouarre
+IDFM:monomodalStopPlace:473171,IDFM:C01841,Gare de Changis Saint-Jean
+IDFM:monomodalStopPlace:48837,IDFM:C01841,Eglise / Trilport
+IDFM:monomodalStopPlace:473352,IDFM:C01841,Gare de Meaux
+IDFM:monomodalStopPlace:473826,IDFM:C01841,Gare de l'Est (Parvis)
+IDFM:monomodalStopPlace:473588,IDFM:C01853,Gare de Tournan (Rue Geores Clémenceau)
+IDFM:monomodalStopPlace:473357,IDFM:C01853,Gare de Gretz-Armainvilliers
+IDFM:monomodalStopPlace:473343,IDFM:C01853,Gare d'Ozoir-la-Ferrière
+IDFM:monomodalStopPlace:473483,IDFM:C01853,Gare de Roissy-en-Brie
+IDFM:monomodalStopPlace:44366,IDFM:C01853,Place Beilstein
+IDFM:monomodalStopPlace:473499,IDFM:C01853,Gare des Yvris - Noisy-le-Grand
+IDFM:monomodalStopPlace:473566,IDFM:C01853,Villiers-sur-Marne - Le Plessis-Trévise RER
+IDFM:monomodalStopPlace:473493,IDFM:C01853,Les Boullereaux - Champigny
+IDFM:monomodalStopPlace:473124,IDFM:C01853,Gare de Nogent-le-Perreux
+IDFM:monomodalStopPlace:473595,IDFM:C01853,Gare de Val-de-Fontenay
+IDFM:monomodalStopPlace:473466,IDFM:C01853,Rosny-sous-Bois RER
+IDFM:monomodalStopPlace:473486,IDFM:C01853,Bois Perrier RER
+IDFM:monomodalStopPlace:473891,IDFM:C01853,Noisy-le-Sec RER
+IDFM:monomodalStopPlace:473350,IDFM:C01853,Pantin RER - Mairie
+IDFM:monomodalStopPlace:473485,IDFM:C01853,Rosa Parks
+IDFM:monomodalStopPlace:473826,IDFM:C01853,Gare de l'Est (Parvis)
+IDFM:monomodalStopPlace:473304,IDFM:C01853,Gare de Noisy-le-Grand - Mont d'Est
+IDFM:monomodalStopPlace:411440,IDFM:C01746,Creil
+IDFM:monomodalStopPlace:43536,IDFM:C01847,La Défense (Calder - Miro)
+IDFM:monomodalStopPlace:473480,IDFM:C01847,Gare de Puteaux
+IDFM:monomodalStopPlace:473577,IDFM:C01847,Gare de Suresnes - Mont Valérien
+IDFM:monomodalStopPlace:470996,IDFM:C01847,Le Val d'Or
+IDFM:monomodalStopPlace:473469,IDFM:C01847,Gare de Saint-Cloud
+IDFM:monomodalStopPlace:473578,IDFM:C01847,Gare de Sèvres - Ville d'Avray
+IDFM:monomodalStopPlace:473193,IDFM:C01847,Gare de Chaville Rive Droite
+IDFM:monomodalStopPlace:43038,IDFM:C01847,Gabriel Péri / Viroflay Rive Gauche - Droite
+IDFM:monomodalStopPlace:473397,IDFM:C01847,Gare de Montreuil
+IDFM:monomodalStopPlace:473609,IDFM:C01847,Gare de Versailles - Rive Droite
+IDFM:monomodalStopPlace:473328,IDFM:C01845,Gare de Plaisir Grignon
+IDFM:monomodalStopPlace:473073,IDFM:C01845,Gare de Beynes
+IDFM:monomodalStopPlace:44124,IDFM:C01845,Maurice Cayen
+IDFM:monomodalStopPlace:473349,IDFM:C01845,Gare de Maule
+IDFM:monomodalStopPlace:473294,IDFM:C01845,Gare de Nézel - Aulnay
+IDFM:monomodalStopPlace:473370,IDFM:C01845,Gare d'Epône Mézières
+IDFM:monomodalStopPlace:43244,IDFM:C01845,Gare Routière Mantes-la-Ville (Quai 21-31)
+IDFM:monomodalStopPlace:473558,IDFM:C01846,Gare de Sartrouville
+IDFM:monomodalStopPlace:427871,IDFM:C01846,Gare Routière Sud
+IDFM:monomodalStopPlace:54218,IDFM:C01846,Place Verte / Villennes-sur-Seine
+IDFM:monomodalStopPlace:54231,IDFM:C01846,Jean Jaurès - Vernouillet
+IDFM:monomodalStopPlace:473604,IDFM:C01846,Gare de Vernouillet-Verneuil
+IDFM:monomodalStopPlace:46913,IDFM:C01846,Mairie
+IDFM:monomodalStopPlace:473473,IDFM:C01846,Gare des Clairières de Verneuil
+IDFM:monomodalStopPlace:473497,IDFM:C01846,Gare des Mureaux
+IDFM:monomodalStopPlace:473179,IDFM:C01841,Gare d'Esbly
+IDFM:monomodalStopPlace:473319,IDFM:C01841,Gare de Lagny-Thorigny
+IDFM:monomodalStopPlace:473855,IDFM:C01841,Gare de Vaires - Torcy
+IDFM:monomodalStopPlace:473243,IDFM:C01841,Gare de Chelles - Gournay
+IDFM:monomodalStopPlace:43786,IDFM:C01846,Sablons
+IDFM:monomodalStopPlace:417904,IDFM:C01846,Vigne Blanche
+IDFM:monomodalStopPlace:473039,IDFM:C01846,Aubergenville Elisabethville (parvis)
+IDFM:monomodalStopPlace:473370,IDFM:C01846,Gare d'Epône Mézières
+IDFM:monomodalStopPlace:43155,IDFM:C01846,Gare de Maisons-Laffitte
+IDFM:monomodalStopPlace:473369,IDFM:C01846,Gare de Houilles - Carrières-sur-Seine
+IDFM:monomodalStopPlace:473296,IDFM:C01846,Nanterre - Université RER
+IDFM:monomodalStopPlace:473422,IDFM:C01846,Gare de La Garenne-Colombes
+IDFM:monomodalStopPlace:50649,IDFM:C01846,Rue de l'Aigle / Les Vallées / Lycée Albert Camus
+IDFM:monomodalStopPlace:50672,IDFM:C01846,Place de Belgique / Bécon les Bruyères
+IDFM:monomodalStopPlace:46444,IDFM:C01846,Rue de la Station / Asnières-sur-Seine
+IDFM:monomodalStopPlace:473257,IDFM:C01846,Gare de Clichy - Levallois
+IDFM:monomodalStopPlace:473448,IDFM:C01846,Pont Cardinet
+IDFM:monomodalStopPlace:473237,IDFM:C01846,Gare Saint-Lazare
+IDFM:monomodalStopPlace:473858,IDFM:C01841,Gare de Torcy
+IDFM:monomodalStopPlace:473603,IDFM:C01841,Gare de Verneuil-l'Etang
+IDFM:monomodalStopPlace:473407,IDFM:C01841,Gare de Mormant
+IDFM:monomodalStopPlace:473142,IDFM:C01841,Gare de Nangis
+IDFM:monomodalStopPlace:473505,IDFM:C01841,Gare de Longueville
+IDFM:monomodalStopPlace:47172,IDFM:C01841,Sainte-Colombe Septveilles / Place du Général de Gaulle
+IDFM:monomodalStopPlace:470803,IDFM:C01841,Champbenoist Poigny
+IDFM:monomodalStopPlace:473479,IDFM:C01841,Gare de Provins
+IDFM:monomodalStopPlace:473248,IDFM:C01847,Gare de Courbevoie
+IDFM:monomodalStopPlace:50672,IDFM:C01847,Place de Belgique / Bécon les Bruyères
+IDFM:monomodalStopPlace:46444,IDFM:C01847,Rue de la Station / Asnières-sur-Seine
+IDFM:monomodalStopPlace:473257,IDFM:C01847,Gare de Clichy - Levallois
+IDFM:monomodalStopPlace:473448,IDFM:C01847,Pont Cardinet
+IDFM:monomodalStopPlace:473237,IDFM:C01847,Gare Saint-Lazare
+IDFM:monomodalStopPlace:473298,IDFM:C01847,Gare de Marly-Le-Roi - Parvis
+IDFM:monomodalStopPlace:473897,IDFM:C01847,Gare de Louveciennes
+IDFM:monomodalStopPlace:473150,IDFM:C01847,Gare de Bougival
+IDFM:monomodalStopPlace:473410,IDFM:C01847,Gare de La Celle-Saint-Cloud
+IDFM:monomodalStopPlace:473601,IDFM:C01847,Gare de Vaucresson
+IDFM:monomodalStopPlace:473290,IDFM:C01847,Gare de Garches - Marnes-la-Coquette
+IDFM:monomodalStopPlace:473528,IDFM:C01848,Gare de Montargis
+IDFM:monomodalStopPlace:473276,IDFM:C01848,Gare de Ferrières - Fontenay
+IDFM:monomodalStopPlace:471284,IDFM:C01848,Dordives
+IDFM:monomodalStopPlace:473555,IDFM:C01848,Gare Souppes Parvis
+IDFM:monomodalStopPlace:473101,IDFM:C01848,Gare de Bagneaux-sur-Loing
+IDFM:monomodalStopPlace:473242,IDFM:C01848,Nemours Saint-Pierre / Gare Carnot SNCF
+IDFM:monomodalStopPlace:473154,IDFM:C01848,Gare Bourron
+IDFM:monomodalStopPlace:473396,IDFM:C01848,Gare de Montigny-sur-Loing
+IDFM:monomodalStopPlace:473404,IDFM:C01848,Gare de Moret - Veneux les Sablons
+IDFM:monomodalStopPlace:491416,IDFM:C01848,Thomery
+IDFM:monomodalStopPlace:473278,IDFM:C01848,Gare de Fontainebleau Avon (Gare routière)
+IDFM:monomodalStopPlace:473121,IDFM:C01848,Gare de Bois-le-Roi
+IDFM:monomodalStopPlace:473354,IDFM:C01848,Gare de Melun
+IDFM:monomodalStopPlace:426987,IDFM:C01848,Gare de Lyon - Van Gogh
+IDFM:monomodalStopPlace:473064,IDFM:C01848,Gare Montereau
+IDFM:monomodalStopPlace:473539,IDFM:C01848,Gare de Saint-Mammès
+IDFM:monomodalStopPlace:473078,IDFM:C01848,Gare de La Grande-Paroisse
+IDFM:monomodalStopPlace:473605,IDFM:C01848,Vernou-sur-Seine
+IDFM:monomodalStopPlace:473169,IDFM:C01848,Gare de Champagne-sur-Seine
+IDFM:monomodalStopPlace:473622,IDFM:C01848,Vulaines-sur-Seine - Samoreau
+IDFM:monomodalStopPlace:473367,IDFM:C01848,Gare de Héricy
+IDFM:monomodalStopPlace:473279,IDFM:C01848,Gare de Fontaine-le-Port
+IDFM:monomodalStopPlace:473189,IDFM:C01848,Gare de Chartrettes
+IDFM:monomodalStopPlace:473502,IDFM:C01848,Gare de Livry
+IDFM:monomodalStopPlace:463865,IDFM:C01853,Bobigny - Pablo Picasso
+IDFM:monomodalStopPlace:473144,IDFM:C01853,Varsovie / Gare de Bondy RER
+IDFM:monomodalStopPlace:473471,IDFM:C01853,Gare du Raincy Villemomble Montfermeil
+IDFM:monomodalStopPlace:473288,IDFM:C01853,Gagny RER
+IDFM:monomodalStopPlace:50904,IDFM:C01853,La Mare / Le Chénay
+IDFM:monomodalStopPlace:473243,IDFM:C01853,Gare de Chelles - Gournay
+IDFM:monomodalStopPlace:473270,IDFM:C01841,Gare de Coulommiers
+IDFM:monomodalStopPlace:486936,IDFM:C01841,Mouroux
+IDFM:monomodalStopPlace:473275,IDFM:C01841,Gare SNCF
+IDFM:monomodalStopPlace:47204,IDFM:C01841,Bellevue
+IDFM:monomodalStopPlace:472312,IDFM:C01841,Mortcerf
+IDFM:monomodalStopPlace:473177,IDFM:C01841,Gare de Marles
+IDFM:monomodalStopPlace:473588,IDFM:C01841,Gare de Tournan (Rue Geores Clémenceau)
+IDFM:monomodalStopPlace:473028,IDFM:C01851,Athis-Mons RER
+IDFM:monomodalStopPlace:470533,IDFM:C01851,Gare d'Ablon
+IDFM:monomodalStopPlace:473613,IDFM:C01851,Gare de Villeneuve-le-Roi
+IDFM:monomodalStopPlace:473256,IDFM:C01851,Gare de Choisy-le-Roi (av. Louis Luc)
+IDFM:monomodalStopPlace:473492,IDFM:C01851,Les Ardoines RER
+IDFM:monomodalStopPlace:473425,IDFM:C01842,La Plaine Stade de France
+IDFM:monomodalStopPlace:43119,IDFM:C01842,Deuil Montmagny
+IDFM:monomodalStopPlace:473362,IDFM:C01842,Gare de Groslay
+IDFM:monomodalStopPlace:473548,IDFM:C01842,Gare de Sarcelles - Saint-Brice
+IDFM:monomodalStopPlace:473425,IDFM:C01852,La Plaine Stade de France
+IDFM:monomodalStopPlace:473134,IDFM:C01842,Gare d'Écouen Ézanville
+IDFM:monomodalStopPlace:473161,IDFM:C01842,Gare de Domont
+IDFM:monomodalStopPlace:473125,IDFM:C01842,Gare de Bouffémont Moisselles
+IDFM:monomodalStopPlace:473401,IDFM:C01842,Montsoult Maffliers
+IDFM:monomodalStopPlace:47523,IDFM:C01842,Le Beau Jay / Villaines
+IDFM:monomodalStopPlace:473071,IDFM:C01842,Gare de Belloy Saint-Martin
+IDFM:monomodalStopPlace:473611,IDFM:C01842,Gare de Viarmes
+IDFM:monomodalStopPlace:472361,IDFM:C01842,Seugy
+IDFM:monomodalStopPlace:473522,IDFM:C01842,Gare de Luzarches
+IDFM:monomodalStopPlace:46485,IDFM:C01842,Place de la Libération
+IDFM:monomodalStopPlace:49075,IDFM:C01842,Le Moulin
+IDFM:monomodalStopPlace:470756,IDFM:C01842,Vaucelles
+IDFM:monomodalStopPlace:473583,IDFM:C01842,Gare de Taverny
+IDFM:monomodalStopPlace:473072,IDFM:C01842,Gare de Bessancourt
+IDFM:monomodalStopPlace:473286,IDFM:C01842,Gare de Frépillon
+IDFM:monomodalStopPlace:47581,IDFM:C01842,Méry-sur-Oise / Camille Plaquet
+IDFM:monomodalStopPlace:47586,IDFM:C01842,Mairie de Mériel / Mériel
+IDFM:monomodalStopPlace:473596,IDFM:C01842,Gare de Valmondois
+IDFM:monomodalStopPlace:473501,IDFM:C01842,Mairie - Gare / L'Isle-Adam - Parmain
+IDFM:monomodalStopPlace:473168,IDFM:C01842,Gare de Champagne-sur-Oise
+IDFM:monomodalStopPlace:473426,IDFM:C01842,Gare de Persan Beaumont
+IDFM:monomodalStopPlace:473463,IDFM:C01842,Gare de Presles-Courcelles
+IDFM:monomodalStopPlace:473303,IDFM:C01842,Gare de Nointel - Mours (Avenue de la Gare)
+IDFM:monomodalStopPlace:473180,IDFM:C01842,Gare de Cernay
+IDFM:monomodalStopPlace:473094,IDFM:C01842,Gare de Franconville
+IDFM:monomodalStopPlace:473395,IDFM:C01842,Gare de Montigny - Beauchamp
+IDFM:monomodalStopPlace:473442,IDFM:C01842,Gare de Pierrelaye
+IDFM:monomodalStopPlace:473515,IDFM:C01842,Gare de Saint-Ouen-l'Aumône - Liesse
+IDFM:monomodalStopPlace:47600,IDFM:C01842,Mairie / Saint-Ouen-l'Aumône
+IDFM:monomodalStopPlace:473332,IDFM:C01842,Gare de Pontoise (Place du Général de Gaulle)
+IDFM:monomodalStopPlace:473406,IDFM:C01852,Gare de Juvisy - Gare Routière Condorcet
+IDFM:monomodalStopPlace:474207,IDFM:C01852,Gare de Viry-Châtillon
+IDFM:monomodalStopPlace:473358,IDFM:C01852,Gare de Grigny Centre
+IDFM:monomodalStopPlace:473313,IDFM:C01852,Gare de Ris-Orangis Bois de l'Epine
+IDFM:monomodalStopPlace:473325,IDFM:C01852,Gare du Bras de Fer Evry Génopole
+IDFM:monomodalStopPlace:473465,IDFM:C01852,Gare Ris-Orangis Val de Ris
+IDFM:monomodalStopPlace:45862,IDFM:C01852,Champs Elysées - Grand Bourg
+IDFM:monomodalStopPlace:473374,IDFM:C01852,Gare d'Evry Val de Seine
+IDFM:monomodalStopPlace:473265,IDFM:C01846,Place Coutisson
+IDFM:monomodalStopPlace:473371,IDFM:C01846,Gare d'Éragny - Neuville
+IDFM:monomodalStopPlace:51384,IDFM:C01846,Verdun / Saint-Ouen-l'Aumône Quartier de l'Église
+IDFM:monomodalStopPlace:473332,IDFM:C01846,Gare de Pontoise (Place du Général de Gaulle)
+IDFM:monomodalStopPlace:411405,IDFM:C01863,Le Plessis-Belleville
+IDFM:monomodalStopPlace:411390,IDFM:C01863,Nanteuil-le-Haudouin
+IDFM:monomodalStopPlace:473365,IDFM:C01846,Gare de Herblay
+IDFM:monomodalStopPlace:473421,IDFM:C01846,La Frette - Montigny
+IDFM:monomodalStopPlace:473266,IDFM:C01846,Gare de Cormeilles-en-Parisis
+IDFM:monomodalStopPlace:473593,IDFM:C01846,Gare du Val d'Argenteuil
+IDFM:monomodalStopPlace:473037,IDFM:C01846,Gare d'Argenteuil (gare routière)
+IDFM:monomodalStopPlace:50757,IDFM:C01846,Boulevard d'Achères / Le Stade
+IDFM:monomodalStopPlace:473259,IDFM:C01846,Gare de Colombes
+IDFM:monomodalStopPlace:473119,IDFM:C01846,Gare de Bois-Colombes
+IDFM:monomodalStopPlace:473103,IDFM:C01852,Maisons-Alfort - Alfortville RER
+IDFM:monomodalStopPlace:46281,IDFM:C01852,Le Vert de Maisons RER
+IDFM:monomodalStopPlace:473252,IDFM:C01852,Gare de Créteil Pompadour
+IDFM:monomodalStopPlace:473561,IDFM:C01852,Villeneuve Triage
