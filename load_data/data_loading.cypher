@@ -19,16 +19,19 @@ FOR (s:Station) REQUIRE s.id IS UNIQUE;
 CREATE INDEX station_name_index IF NOT EXISTS 
 FOR (s:Station) ON s.name;
 
+CREATE INDEX station_zone_index IF NOT EXISTS 
+FOR (s:Station) ON s.zone;
+
 // Charger les LIGNES
 LOAD CSV WITH HEADERS FROM 'file:/routes.txt' 
 AS row
 CREATE (l:Line {
     id: row.route_id,
     name: row.route_long_name,
-        type: CASE toInteger(row.route_type)
+    short_name: row.route_short_name,
+    type: CASE toInteger(row.route_type)
         WHEN 2 THEN 'Train'
         WHEN 3 THEN 'Bus'
-        // Normalement uniquement 2 et 3
         ELSE 'Other'
     END
 });
@@ -36,28 +39,42 @@ CREATE (l:Line {
 CREATE CONSTRAINT line_id_unique IF NOT EXISTS 
 FOR (l:Line) REQUIRE l.id IS UNIQUE;
 
-// Charger les CONNEXIONS
+CREATE INDEX line_type_index IF NOT EXISTS 
+FOR (l:Line) ON l.type;
 
+// Charger les CONNEXIONS avec TOUTES les propriétés
 LOAD CSV WITH HEADERS FROM 'file:/connections.csv' AS row
 MATCH (from:Station {id: row.id_gare1})
 MATCH (to:Station {id: row.id_gare2})
-CREATE (from)-[c:CONNECTED_TO {
+CREATE (from)-[:CONNECTED_TO {
+    trip_id: row.trip_id,
     line_id: row.id_ligne,
+    direction_id: toInteger(row.direction_id),
     distance_km: toFloat(row.distance),
     travel_time_min: toInteger(row.travel_time),
     departure_time: toInteger(row.departure_time),
-    arrival_time: toInteger(row.arrival_time)
+    arrival_time: toInteger(row.arrival_time),
+    from_seq: toInteger(row.from_seq),
+    to_seq: toInteger(row.to_seq)
 }]->(to);
 
-//CREATE INDEX connection_from_index IF NOT EXISTS 
-//FOR ()-[c:CONNECTED_TO]-() ON c.from_stop;
-//CREATE INDEX connection_to_index IF NOT EXISTS 
-//FOR ()-[c:CONNECTED_TO]-() ON c.to_stop;
+// Index pour les requêtes temporelles
+CREATE INDEX departure_time_index IF NOT EXISTS 
+FOR ()-[c:CONNECTED_TO]-() ON c.departure_time;
+
+CREATE INDEX arrival_time_index IF NOT EXISTS 
+FOR ()-[c:CONNECTED_TO]-() ON c.arrival_time;
+
+// Index pour les requêtes par ligne
+CREATE INDEX connection_line_index IF NOT EXISTS 
+FOR ()-[c:CONNECTED_TO]-() ON c.line_id;
+
+// Index pour les séquences (ordre)
+CREATE INDEX from_seq_index IF NOT EXISTS 
+FOR ()-[c:CONNECTED_TO]-() ON c.from_seq;
 
 // Charger les CORRESPONDANCES
-
 LOAD CSV WITH HEADERS FROM 'file:/correspondances.csv' AS row
 MATCH (s:Station {id: row.id_gare})
 MATCH (l:Line {id: row.id_ligne})
 CREATE (s)-[:ON_LINE]->(l);
-
