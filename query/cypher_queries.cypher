@@ -456,7 +456,7 @@ Total database accesses: ?
 
 // Création du graphe pondéré pour Dijkstra
 CALL gds.graph.project(
-  'stationsWeighted',
+  'stationsDijkstra',
   'Station',
   {
     CONNECTED_TO: {
@@ -468,7 +468,7 @@ CALL gds.graph.project(
 MATCH (a:Station {name: "Gare du Nord"})
 MATCH (b:Station {name: "Cergy le Haut"})
 CALL gds.shortestPath.dijkstra.stream(
-  'stationsWeighted',
+  'stationsDijkstra',
   {
     sourceNode: a,
     targetNode: b,
@@ -509,12 +509,12 @@ Total database accesses: ?
 // Suppression des deux projections
 
 CALL gds.graph.drop('stationsGraph');
-CALL gds.graph.drop('stationsWeighted');
+CALL gds.graph.drop('stationsDijkstra');
 
 // Création du graphe pondéré avec coordonnées pour A*
 
 CALL gds.graph.project(
-  'stationsWeighted',
+  'stationsAStar',
   {
     Station: {
       label: 'Station',
@@ -541,7 +541,7 @@ RETURN graphName, nodeCount, relationshipCount;
 
 MATCH (a:Station {name: 'Gare du Nord'})
 MATCH (b:Station {name: 'Cergy le Haut'})
-CALL gds.shortestPath.astar.stream('stationsWeighted', {
+CALL gds.shortestPath.astar.stream('stationsAStar', {
   sourceNode: id(a),
   targetNode: id(b),
   latitudeProperty: 'latitude',
@@ -554,7 +554,7 @@ RETURN [nodeId IN nodeIds | gds.util.asNode(nodeId).name] AS chemin,
        size(nodeIds) - 1 AS segments,
        [cost IN costs | cost] AS coûts_cumulatifs;
 
-CALL gds.graph.drop('stationsWeighted');
+CALL gds.graph.drop('stationsAStar');
 
 
 Cypher 5
@@ -728,23 +728,6 @@ Total database accesses: ?
 
 // Algos de GDS implémentables en CYPHER 25
 
-// Degree Centrality -> le nombre de voisins directs de chaque sommet
-
-MATCH (s:Station)
-RETURN s.name,
-       COUNT{(s)--()} AS degree
-ORDER BY degree DESC;
-
-// Triangle count
-MATCH (a)--(b)--(c)--(a)
-WHERE elementId(a) < elementId(b) AND elementId(b) < elementId(c)
-RETURN a, count(*) as triangles
-
-// Triangle listing
-MATCH (a)--(b)--(c)--(a)
-WHERE elementId(a) < elementId(b) AND elementId(b) < elementId(c)
-RETURN a, b, c
-
 // Single Source Shortest Path
 MATCH (s:Station {name:'Dreux'})
 MATCH p = (s)-[:CONNECTED_TO]->{1,5}(t)
@@ -753,11 +736,74 @@ WITH t,
 RETURN t.name, travel_time
 ORDER BY travel_time;
 
-MATCH (s:Station {name:'Dreux'})
-MATCH p = (s)-[:CONNECTED_TO]->{1,5}(t)
-WITH t, min(length(p)) AS hops
-RETURN t.name, hops
-ORDER BY hops;
+Cypher 25
+
+Planner COST
+
+Runtime PIPELINED
+
+Runtime version 2025.11
+
+Batch size 128
+
++-----------------------+----+------------------------------------------------------------------------------------------------------+----------------+-----------------+---------------------+
+| Operator              | Id | Details                                                                                              | Estimated Rows | Ordered by      | Pipeline            |
++-----------------------+----+------------------------------------------------------------------------------------------------------+----------------+-----------------+---------------------+
+| +ProduceResults       |  0 | `t.name`, travel_time                                                                                |              2 |                 |                     |
+| |                     +----+------------------------------------------------------------------------------------------------------+----------------+                 |                     |
+| +Projection           |  1 | t.name AS `t.name`                                                                                   |              2 |                 |                     |
+| |                     +----+------------------------------------------------------------------------------------------------------+----------------+                 |                     |
+| +Sort                 |  2 | travel_time ASC                                                                                      |              2 | travel_time ASC | In Pipeline 2       |
+| |                     +----+------------------------------------------------------------------------------------------------------+----------------+-----------------+---------------------+
+| +EagerAggregation     |  3 | t, min(reduce(cost = $autoint_1, r IN relationships((s)-[anon_7*]->(t)) | cost + r.travel_time_min)) |              2 |                 |                     |
+| |                     |    |  AS travel_time                                                                                      |                |                 |                     |
+| |                     +----+------------------------------------------------------------------------------------------------------+----------------+-----------------+                     |
+| +VarLengthExpand(All) |  4 | (s)-[anon_7:CONNECTED_TO*]->(t)                                                                      |              3 |                 |                     |
+| |                     +----+------------------------------------------------------------------------------------------------------+----------------+-----------------+                     |
+| +NodeIndexSeek        |  5 | RANGE INDEX s:Station(name) WHERE name = $autostring_0                                               |              2 |                 | Fused in Pipeline 0 |
++-----------------------+----+------------------------------------------------------------------------------------------------------+----------------+-----------------+---------------------+
+
+Total database accesses: ?
+
+MATCH (a:Station {name: "Dreux"})
+CALL gds.allShortestPaths.dijkstra.stream(
+  'stationsDijkstra',
+  {
+    sourceNode: a,
+    relationshipWeightProperty: 'travel_time_min'
+  }
+)
+YIELD targetNode, totalCost, nodeIds
+RETURN
+  targetNode,
+  totalCost AS total_travel_time,
+  [id IN nodeIds | gds.util.asNode(id).name] AS stations;
+
+
+Cypher 5
+
+Planner COST
+
+Runtime PIPELINED
+
+Runtime version 2025.11
+
+Batch size 128
+
++-----------------+----+------------------------------------------------------------------------------------------------------+----------------+---------------------+
+| Operator        | Id | Details                                                                                              | Estimated Rows | Pipeline            |
++-----------------+----+------------------------------------------------------------------------------------------------------+----------------+---------------------+
+| +ProduceResults |  0 | targetNode, total_travel_time, stations                                                              |             21 |                     |
+| |               +----+------------------------------------------------------------------------------------------------------+----------------+                     |
+| +Projection     |  1 | totalCost AS total_travel_time, [id IN nodeIds | gds.util.asNode(id).name] AS stations               |             21 |                     |
+| |               +----+------------------------------------------------------------------------------------------------------+----------------+                     |
+| +ProcedureCall  |  2 | gds.allShortestPaths.dijkstra.stream($autostring_1, {sourceNode: a, relationshipWeightProperty: $aut |             21 |                     |
+| |               |    | ostring_2}) :: (targetNode :: INTEGER, totalCost :: FLOAT, nodeIds :: LIST<INTEGER>)                 |                |                     |
+| |               +----+------------------------------------------------------------------------------------------------------+----------------+                     |
+| +NodeIndexSeek  |  3 | RANGE INDEX a:Station(name) WHERE name = $autostring_0                                               |              2 | Fused in Pipeline 0 |
++-----------------+----+------------------------------------------------------------------------------------------------------+----------------+---------------------+
+
+Total database accesses: ?
 
 // Random Walk
 MATCH p = 
@@ -765,3 +811,152 @@ MATCH p =
 RETURN p, [node in nodes(p) | node.name] AS gares
 ORDER BY rand()
 LIMIT 1
+
+Cypher 25
+
+Planner COST
+
+Runtime PIPELINED
+
+Runtime version 2025.11
+
+Batch size 128
+
++-----------------------+----+-----------------------------------------------------------------------------------+----------------+------------+---------------------+
+| Operator              | Id | Details                                                                           | Estimated Rows | Ordered by | Pipeline            |
++-----------------------+----+-----------------------------------------------------------------------------------+----------------+------------+---------------------+
+| +ProduceResults       |  0 | p, gares                                                                          |              1 |            |                     |
+| |                     +----+-----------------------------------------------------------------------------------+----------------+            |                     |
+| +Projection           |  1 | (s)-[anon_7*]->(n) AS p, [node IN nodes((s)-[anon_7*]->(n)) | node.name] AS gares |              1 |            |                     |
+| |                     +----+-----------------------------------------------------------------------------------+----------------+            |                     |
+| +Top                  |  2 | `rand()` ASC LIMIT 1                                                              |              1 | rand() ASC | In Pipeline 1       |
+| |                     +----+-----------------------------------------------------------------------------------+----------------+------------+---------------------+
+| +Projection           |  3 | rand() AS `rand()`                                                                |              3 |            |                     |
+| |                     +----+-----------------------------------------------------------------------------------+----------------+------------+                     |
+| +VarLengthExpand(All) |  4 | (s)-[anon_7:CONNECTED_TO*..8]->(n)                                                |              3 |            |                     |
+| |                     +----+-----------------------------------------------------------------------------------+----------------+------------+                     |
+| +NodeIndexSeek        |  5 | RANGE INDEX s:Station(name) WHERE name = $autostring_0                            |              2 |            | Fused in Pipeline 0 |
++-----------------------+----+-----------------------------------------------------------------------------------+----------------+------------+---------------------+
+
+Total database accesses: ?
+
+
+MATCH (a:Station {name: "La Verrière"})
+CALL gds.randomWalk.stream(
+  'stationsDijkstra',
+  {
+    sourceNodes: [a],
+    relationshipWeightProperty: 'travel_time_min',
+    walkLength: 7
+  }
+)
+YIELD nodeIds, path
+RETURN
+  path,
+  [id IN nodeIds | gds.util.asNode(id).name] AS stations;
+
+
+Cypher 5
+
+Planner COST
+
+Runtime PIPELINED
+
+Runtime version 2025.11
+
+Batch size 128
+
++-----------------+----+------------------------------------------------------------------------------------------------------+----------------+---------------------+
+| Operator        | Id | Details                                                                                              | Estimated Rows | Pipeline            |
++-----------------+----+------------------------------------------------------------------------------------------------------+----------------+---------------------+
+| +ProduceResults |  0 | path, stations                                                                                       |             21 |                     |
+| |               +----+------------------------------------------------------------------------------------------------------+----------------+                     |
+| +Projection     |  1 | [id IN nodeIds | gds.util.asNode(id).name] AS stations                                               |             21 |                     |
+| |               +----+------------------------------------------------------------------------------------------------------+----------------+                     |
+| +ProcedureCall  |  2 | gds.randomWalk.stream($autostring_1, {sourceNodes: [a], relationshipWeightProperty: $autostring_2, w |             21 |                     |
+| |               |    | alkLength: $autoint_3}) :: (nodeIds :: LIST<INTEGER>, path :: PATH)                                  |                |                     |
+| |               +----+------------------------------------------------------------------------------------------------------+----------------+                     |
+| +NodeIndexSeek  |  3 | RANGE INDEX a:Station(name) WHERE name = $autostring_0                                               |              2 | Fused in Pipeline 0 |
++-----------------+----+------------------------------------------------------------------------------------------------------+----------------+---------------------+
+
+Total database accesses: ?
+
+
+// Overlap Coefficient : Similarité entre deux noeuds avec la formule : | A inter B | / min(|A|, |B|)
+
+MATCH (a:Station {zone:'1'})-[:CONNECTED_TO]-(n)
+WITH a, collect(DISTINCT n) AS neighbors_a
+MATCH (b:Station {zone:'1'})-[:CONNECTED_TO]-(m)
+WHERE a <> b
+WITH a, b,
+     neighbors_a,
+     collect(DISTINCT m) AS neighbors_b
+WITH a, b,
+     size([x IN neighbors_a WHERE x IN neighbors_b]) AS inter,
+     size(neighbors_a) AS deg_a,
+     size(neighbors_b) AS deg_b
+WHERE inter > 0 AND deg_a > 0 AND deg_b > 0
+RETURN
+  a.name AS station_a,
+  b.name AS station_b,
+  1.0 * inter / CASE WHEN deg_a < deg_b THEN deg_a ELSE deg_b END
+  AS overlapCoefficient
+ORDER BY overlapCoefficient DESC
+LIMIT 10;
+
+MATCH (a:Station {name: "La Verrière"})
+CALL gds.nodeSimilarity.stream(
+  'stationsDijkstra',
+  {
+    similarityMetric : 'OVERLAP'
+  }
+)
+YIELD node1, node2, similarity
+RETURN gds.util.asNode(node1).name AS gare1,
+gds.util.asNode(node2).name AS gare2, similarity
+ORDER BY similarity DESC
+
+// K-core decomposition : On garde uniquement les noeuds qui ont nb_voisins >= k, ici k = 3
+MATCH (n:Station)
+WHERE COUNT{(n)-[:CONNECTED_TO]-()} >= 3
+WITH collect(n) AS coreNodes
+
+UNWIND coreNodes AS n
+MATCH (n)-[:CONNECTED_TO]-(neighbor)
+WHERE neighbor IN coreNodes
+WITH n, count(neighbor) AS coreNeighbors
+WHERE coreNeighbors >= 3
+RETURN n.name, coreNeighbors
+ORDER BY coreNeighbors DESC
+
+// Jaccard
+
+MATCH (a:Station {zone:'1'})-[:CONNECTED_TO]-(n)
+WITH a, collect(DISTINCT n) AS neighbors_a
+MATCH (b:Station {zone:'1'})-[:CONNECTED_TO]-(m)
+WHERE a <> b
+WITH a, b, neighbors_a, collect(DISTINCT m) AS neighbors_b
+WITH a, b,
+     size([x IN neighbors_a WHERE x IN neighbors_b]) AS inter,
+     size(neighbors_a) AS deg_a,
+     size(neighbors_b) AS deg_b
+WHERE inter > 0
+RETURN
+  a.name AS station_a,
+  b.name AS station_b,
+  1.0 * inter / (deg_a + deg_b - inter) AS jaccard
+ORDER BY jaccard DESC
+LIMIT 10;
+
+
+MATCH (a:Station {name: "La Verrière"})
+CALL gds.nodeSimilarity.stream(
+  'stationsDijkstra',
+  {
+    similarityMetric : 'JACCARD'
+  }
+)
+YIELD node1, node2, similarity
+RETURN gds.util.asNode(node1).name AS gare1,
+gds.util.asNode(node2).name AS gare2, similarity
+ORDER BY similarity DESC
