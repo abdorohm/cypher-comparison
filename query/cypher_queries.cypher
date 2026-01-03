@@ -916,19 +916,6 @@ RETURN gds.util.asNode(node1).name AS gare1,
 gds.util.asNode(node2).name AS gare2, similarity
 ORDER BY similarity DESC
 
-// K-core decomposition : On garde uniquement les noeuds qui ont nb_voisins >= k, ici k = 3
-MATCH (n:Station)
-WHERE COUNT{(n)-[:CONNECTED_TO]-()} >= 3
-WITH collect(n) AS coreNodes
-
-UNWIND coreNodes AS n
-MATCH (n)-[:CONNECTED_TO]-(neighbor)
-WHERE neighbor IN coreNodes
-WITH n, count(neighbor) AS coreNeighbors
-WHERE coreNeighbors >= 3
-RETURN n.name, coreNeighbors
-ORDER BY coreNeighbors DESC
-
 // Jaccard
 
 MATCH (a:Station {zone:'1'})-[:CONNECTED_TO]-(n)
