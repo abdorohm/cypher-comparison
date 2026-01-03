@@ -1,0 +1,556 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{hyperref}
+\usepackage{minted}
+\usepackage{tikz}
+\usepackage[
+    left=2cm,      % Marge gauche
+    right=2cm,     % Marge droite
+    top=2cm,       % Marge haute
+    bottom=2cm,    % Marge basse
+    includefoot    % Inclusion pied de page
+]{geometry}
+
+\title{Rapport de Bases de Données Spécialisés - Projet Neo4j}
+\author{Mathaui Yves Abdorohmang, Eric Bu}
+\date{January 2026}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+\section{Introduction}
+\subsection{Contexte et objectifs du projet}
+
+Le but de ce projet est de comparer les versions de Cypher 5, 25 voire même la librairie Graph Data Science (que nous appellerons GDS) au niveau des requêtes mais aussi également de comparer Cypher à SQL.
+
+Des problèmes décrits en Cypher par cet article montre les faiblesses de Cypher 5 et donc on donnera ici des éléments de traduction entre les différentes approches, avec les points forts et faiblesses.
+
+\subsection{Présentation brève et justification du jeu de données}
+
+Pour ce projet, il aura fallu un dataset pertinent pour une implémentation graphe. C'est pourquoi nous avons choisi de modéliser le réseau de transport ferroviaire en Île-de-France avec les données GTFS disponibles. Il va de soi qu'il s'agit d'un graphe avec des propriétés numériques possibles comme la distance ou le temps par exemple.
+
+De ce fait, on pourra faire les comparaisons sous plusieurs axes différents: les propriétés numériques croissantes, les Quantified Path Patterns (que nous appellerons QPP par la suite), les plus courts chemins et pour finir les algorithmes de GDS.
+
+\section{Prétraitement et import des données}
+
+
+\subsection{Source des données}
+
+Le dataset provient de \href{https://transport.data.gouv.fr/resources/67595}{transport.data.gouv}. Il contient des données sous format GTFS (General Transit Feed Specification). En particulier on retrouve par exemple :
+\begin{enumerate}
+    \item \texttt{stops.txt} : 5400+ gares d'Île-de-France
+    \item \texttt{routes.txt} : Les lignes de train d'Île-de-France (TER, RER, Transilien par exemple)
+    \item \texttt{stop\_times.txt} : L'entièreté des couples (gare\_depart, gare\_arrivee) de tous les trajets de la journée
+    \item \texttt{trips.txt} : Les codes missions des lignes, c'est-à-dire une portion de ligne qui peut être exécutée plusieurs fois dans la journée
+\end{enumerate}
+
+\subsection{Stratégie de nettoyage de transformation}
+
+\subsubsection{Enrichissement des données}
+Le fichier \texttt{stop\_times.txt} contient uniquement des identifiants. Nous l'enrichissons par jointure avec :
+
+\begin{minted}[linenos, frame=lines]{python}             
+def enrich_stop_times(st_df, s_df, t_df, r_df):
+    # Ajout nom et coordonnées des stations
+    stdf = st_df.merge(
+        s_df[['stop_id', 'stop_name', 'stop_lat', 'stop_lon']],
+        on='stop_id', how='left'
+    )
+    
+    # Ajout informations de ligne (route_id, direction)
+    tdf = t_df.merge(
+        r_df[['route_id', 'route_long_name', 'route_short_name']],
+        on='route_id', how='left'
+    )
+    
+    stdf = stdf.merge(
+        tdf[['trip_id', 'route_id', 'direction_id', ...]],
+        on='trip_id', how='left'
+    )
+\end{minted}
+
+\subsubsection{Conversion des types de nettoyage}
+
+On décide de modifier les données GTFS brutes :
+
+\begin{minted}[linenos, frame=lines]{python}
+# Conversion des horaires en timedelta
+stdf['arrival_time'] = pd.to_timedelta(stdf['arrival_time'])
+stdf['departure_time'] = pd.to_timedelta(stdf['departure_time'])
+
+# Conversion des séquences en entiers
+stdf['stop_sequence'] = pd.to_numeric(
+    stdf['stop_sequence'], 
+    errors='coerce'
+)
+
+# Suppression des lignes invalides
+stdf = stdf.dropna(subset=[
+    'stop_sequence', 
+    'route_id', 
+    'direction_id'
+])
+\end{minted}
+
+\subsubsection{Construction des correspondances}
+
+Ici, on décide de construire les arêtes du graphe en reliant chaque arrêt à son suivant étant donné que les données GTFS stockent chaque arrêt individuellement :
+
+\begin{minted}[linenos, frame=lines]{python}
+def build_trip_connections(stdf):
+    stdf = stdf.sort_values(['trip_id', 'stop_sequence'])
+    
+    # Arrêt suivant dans le même trip
+    stdf['next_stop_id'] = stdf.groupby('trip_id')['stop_id'].shift(-1)
+    stdf['next_stop_sequence'] = stdf.groupby('trip_id')['stop_sequence'].shift(-1)
+    stdf['next_arrival'] = stdf.groupby('trip_id')['arrival_time'].shift(-1)
+    
+    return stdf.dropna(subset=['next_stop_id'])
+\end{minted}
+
+En groupant par \texttt{trip\_id}, nous garantissons que :
+\begin{enumerate}
+    \item Les connexions respectent l'ordre chronologique (\texttt{stop\_sequence} croissant)
+    \item Aucune connexion ne relie des trajets différents
+    \item Pas de boucles au sein d'un même trajet
+\end{enumerate}
+
+\subsubsection{Calcul des propriétés des arêtes}
+
+Pour chaque connexion, nous utilisons la formule de Haversine :
+
+\begin{itemize}
+    \item \textbf{Distance géographique} (formule de Haversine) :
+\end{itemize}
+
+\begin{equation}
+d = 2R \arcsin\left(\sqrt{a}\right)
+\end{equation}
+où
+\[
+a = \sin^2\left(\frac{\Delta\phi}{2}\right) + \cos(\phi_1)\cos(\phi_2)\sin^2\left(\frac{\Delta\lambda}{2}\right)
+\]
+et
+\begin{itemize}
+    \item $d$ : distance entre les deux points (même unité que $R$)
+    \item $R$ : rayon de la Terre ($\approx 6\,371$ km)
+    \item $\phi_1, \phi_2$ : latitudes des point 1 et point 2 (en radians)
+    \item $\lambda_1, \lambda_2$ : longitudes des point 1 et point 2 (en radians)
+    \item $\Delta\phi = \phi_2 - \phi_1$ : différence de latitudes
+    \item $\Delta\lambda = \lambda_2 - \lambda_1$ : différence de longitudes
+\end{itemize}
+
+
+\begin{minted}[linenos, frame=lines]{python}
+def haversine(lat1, lon1, lat2, lon2):
+    R = 6371.0  # Rayon de la Terre en km
+    phi1, phi2 = np.radians(lat1), np.radians(lat2)
+    dphi = np.radians(lat2 - lat1)
+    dlambda = np.radians(lon2 - lon1)
+    
+    a = (np.sin(dphi/2)**2 + 
+         np.cos(phi1) * np.cos(phi2) * np.sin(dlambda/2)**2)
+    return R * 2 * np.arctan2(np.sqrt(a), np.sqrt(1-a))
+\end{minted}
+
+Ensuite nous décidons de construire des colonnes supplémentaires sur la base de :
+\begin{itemize}
+    \item Temps de trajet : différence entre \texttt{arrival\_time} et \texttt{departure\_time}
+    \item Timestamps : conversion en secondes depuis minuit pour Neo4j
+\end{itemize}
+
+\begin{minted}[linenos, frame=lines]{python}
+connections['departure_sec'] = connections['departure_time'].dt.total_seconds().astype(int)
+connections['arrival_sec'] = connections['next_arrival'].dt.total_seconds().astype(int)
+connections['travel_time_min'] = (
+    (connections['arrival_sec'] - connections['departure_sec']) / 60
+).round().astype(int)
+\end{minted}
+
+\subsubsection{Gestion des doublons}
+
+Les données GTFS indiquent plusieurs trajets dans la journée, nous nous restreindrons à un seul tel trajet :
+\begin{minted}[linenos, frame=lines]{python}
+dedupe_cols = [
+    'id_gare1',      # Station de départ
+    'id_gare2',      # Station d'arrivée
+    'id_ligne',      # Ligne
+    'direction_id',  # Sens (0 ou 1)
+    'from_seq',      # Position dans le parcours
+    'to_seq'
+]
+
+before = len(df)
+df = df.drop_duplicates(subset=dedupe_cols)
+after = len(df)
+print(f"{before - after} doublons supprimés")
+\end{minted}
+
+Résultat des comptes : Passage de $\sim$500\,000 connexions horaires à $\sim$3\,300 connexions structurelles uniques.
+
+\section{Modélisation et import des données}
+
+\subsection{Modèle graphe avec Neo4j}
+
+\subsubsection{Choix des nœuds et relations}
+
+Le modèle graphe repose sur deux types de nœuds et deux types de relations :
+
+\textbf{Nœuds :}
+\begin{itemize}
+    \item \texttt{Station} : représente une gare avec ses propriétés géographiques (latitude, longitude) et tarifaires (zone)
+    \item \texttt{Line} : représente une ligne de transport (RER, train, bus)
+\end{itemize}
+
+\textbf{Relations :}
+\begin{itemize}
+    \item \texttt{CONNECTED\_TO} : connexion directe entre deux stations consécutives, avec propriétés temporelles et spatiales
+    \item \texttt{ON\_LINE} : appartenance d'une station à une ligne
+\end{itemize}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[node distance=3cm]
+    \node[draw, circle] (s1) {Station};
+    \node[draw, circle, right of=s1] (s2) {Station};
+    \node[draw, circle, below of=s1] (l) {Line};
+    
+    \draw[->, thick] (s1) -- node[above] {\small CONNECTED\_TO} (s2);
+    \draw[->, thick] (s1) -- node[left] {\small ON\_LINE} (l);
+\end{tikzpicture}
+\caption{Schéma du modèle graphe Neo4j}
+\end{figure}
+
+\subsubsection{Propriétés des arêtes}
+
+La relation \texttt{CONNECTED\_TO} contient les propriétés essentielles pour les analyses de chemins :
+
+\begin{table}[h]
+\centering
+\caption{Propriétés de CONNECTED\_TO}
+\begin{tabular}{|l|l|p{5cm}|}
+\hline
+\textbf{Propriété} & \textbf{Type} & \textbf{Usage} \\
+\hline
+\texttt{from\_seq} & Integer & Position dans le parcours (ordre croissant garanti) \\
+\texttt{to\_seq} & Integer & Position suivante \\
+\texttt{departure\_time} & Integer & Horaire départ (secondes depuis minuit) \\
+\texttt{arrival\_time} & Integer & Horaire arrivée \\
+\texttt{travel\_time\_min} & Integer & Durée du trajet \\
+\texttt{distance\_km} & Float & Distance géographique \\
+\texttt{line\_id} & String & Identifiant de la ligne \\
+\texttt{direction\_id} & Integer & Sens du trajet (0 ou 1) \\
+\hline
+\end{tabular}
+\end{table}
+
+Ces propriétés permettent d'exprimer des contraintes complexes : chemins avec \texttt{from\_seq} croissant (pas de boucles), chemins avec \texttt{departure\_time} croissant (contrainte temporelle), ou encore filtres par ligne pour compter les changements.
+
+\subsubsection{Contraintes et index}
+
+\textbf{Contraintes d'unicité :}
+\begin{minted}[frame=lines]{cypher}
+CREATE CONSTRAINT station_id_unique FOR (s:Station) REQUIRE s.id IS UNIQUE;
+CREATE CONSTRAINT line_id_unique FOR (l:Line) REQUIRE l.id IS UNIQUE;
+\end{minted}
+
+\textbf{Index sur nœuds :}
+\begin{itemize}
+    \item \texttt{station\_name\_index} : recherches par nom de gare
+    \item \texttt{station\_zone\_index} : filtres par zone tarifaire (requêtes QPP)
+    \item \texttt{line\_type\_index} : filtres par type de ligne (Train/Bus)
+\end{itemize}
+
+\textbf{Index sur relations :}
+\begin{itemize}
+    \item \texttt{from\_seq\_index} : propriétés d'arêtes croissantes
+    \item \texttt{departure\_time\_index} / \texttt{arrival\_time\_index} : contraintes temporelles
+    \item \texttt{line\_id\_index} : comptage de changements de ligne
+\end{itemize}
+
+\subsubsection{Stratégie d'import}
+
+\textbf{1. Nettoyage :}
+\begin{minted}[frame=lines]{cypher}
+MATCH (n) DETACH DELETE n;
+\end{minted}
+
+\textbf{2. Nœuds Station :}
+\begin{minted}[frame=lines]{cypher}
+LOAD CSV WITH HEADERS FROM 'file:/stops.txt' AS l
+CREATE (s:Station {
+    id: l.stop_id, name: l.stop_name, zone: l.zone_id,
+    latitude: toFloat(l.stop_lat), longitude: toFloat(l.stop_lon)
+});
+\end{minted}
+
+\textbf{3. Nœuds Line :}
+\begin{minted}[frame=lines]{cypher}
+LOAD CSV WITH HEADERS FROM 'file:/routes.txt' AS row
+CREATE (l:Line {
+    id: row.route_id, name: row.route_long_name,
+    short_name: row.route_short_name,
+    type: CASE toInteger(row.route_type)
+        WHEN 2 THEN 'Train' WHEN 3 THEN 'Bus' ELSE 'Other' END
+});
+\end{minted}
+
+Le type GTFS \texttt{route\_type} est normalisé en catégories lisibles (2=Train, 3=Bus).
+
+\textbf{4. Contraintes et index :} Créés immédiatement après les nœuds pour accélérer les \texttt{MATCH} suivants.
+
+\textbf{5. Relations CONNECTED\_TO :}
+\begin{minted}[frame=lines]{cypher}
+LOAD CSV WITH HEADERS FROM 'file:/connections.csv' AS row
+MATCH (from:Station {id: row.id_gare1})
+MATCH (to:Station {id: row.id_gare2})
+CREATE (from)-[:CONNECTED_TO {
+    trip_id: row.trip_id, line_id: row.id_ligne,
+    direction_id: toInteger(row.direction_id),
+    distance_km: toFloat(row.distance),
+    travel_time_min: toInteger(row.travel_time),
+    departure_time: toInteger(row.departure_time),
+    arrival_time: toInteger(row.arrival_time),
+    from_seq: toInteger(row.from_seq),
+    to_seq: toInteger(row.to_seq)
+}]->(to);
+\end{minted}
+
+\textbf{6. Relations ON\_LINE :}
+\begin{minted}[frame=lines]{cypher}
+LOAD CSV WITH HEADERS FROM 'file:/correspondances.csv' AS row
+MATCH (s:Station {id: row.id_gare})
+MATCH (l:Line {id: row.id_ligne})
+CREATE (s)-[:ON_LINE]->(l);
+\end{minted}
+
+\subsection{Modèle relationnel avec PostgreSQL}
+
+\subsubsection{Schéma des tables}
+
+\subsubsection{Contraintes et index}
+
+\subsubsection{Stratégie d'import}
+
+
+\section{Requêtes et analyse comparative}
+
+
+
+\subsection{Contrainte d'arête croissante}
+On cherche à exprimer des chemins tels que des propriétés numériques d'arêtes soient croissantes le long du chemin. On prendra l'exemple ici de chemins tels que \texttt{from\_seq} est croissant.
+
+\subsubsection{Cypher 5 avec NOT EXISTS}
+En Cypher 5, le seul moyen d'exprimer cette contrainte est via \texttt{NOT EXISTS}. On cherche à donner les chemins tels qu'il n'existe pas deux sommets reliés qui ont la propriété numérique d'arête décroissante.
+
+\begin{minted}[linenos, frame=lines]{cypher}
+MATCH p = (()-[c:CONNECTED_TO]->()){8}
+WHERE NOT EXISTS {
+  UNWIND range(0, size(c)-2) AS i
+  WITH i WHERE c[i].from_seq >= c[i+1].from_seq
+  RETURN 1
+}
+RETURN [node IN nodes(p) | node.name] AS gares, p, 
+[r in relationships(p) | r.from_seq] AS from_seqs
+LIMIT 20
+\end{minted}
+
+On a limité la longueur à 8 car au-delà, la requête commencait à prendre du temps.
+
+\subsubsection{Cypher 25 avec allReduce}
+En Cypher 25, la fonction \texttt{allReduce} permet de grandement simplifier la syntaxe. L'idée est de stocker un accumulateur et un certain prédicat sur celui-ci doit être satisfait tout le long du parcours. 
+\begin{minted}[linenos, frame=lines]{cypher}
+CYPHER 25
+MATCH p = (()-[c:CONNECTED_TO]->()){10}
+WHERE allReduce(
+  acc = {ok: true, last: null},
+  r IN c |
+    {ok: acc.ok AND (acc.last IS NULL OR acc.last < r.from_seq), 
+     last: r.from_seq},
+  acc.ok
+)
+RETURN [node IN nodes(p) | node.name] AS gares
+LIMIT 20
+\end{minted}
+
+On garde une liste de deux valeurs pour comparer les éléments deux à deux lors du parcours.
+
+\subsubsection{SQL récursif avec WITH RECURSIVE}
+\subsubsection{Analyse des plans d'exécution}
+La requête Cypher 25 utilise le plan suivant :
+Repeat(All, Trail) $\rightarrow$ Filter $\rightarrow$ Projection $\rightarrow$ Expand $\rightarrow$ Argument
+
+Et la requête Cypher 5 utilise : VarLengthExpand $\rightarrow$ Apply $\rightarrow$ Anti $\rightarrow$ Limit $\rightarrow$ Filter $\rightarrow$ Unwind
+
+Cypher 5 est bien plus lent que 25 car le filtrage se fait après l'expansion pour le premier (8M+ d'accès DB) alors qu'il se fait plutôt pendant l'expansion dans le deuxième cas (1.7k accès DB).
+\subsubsection{Comparaison des performances}
+
+\subsection{Quantified Path Patterns}
+On prendra l'exemple ici des chemins avec toutes les gares de zone 5 de longueur 3 à 5.
+\subsubsection{Cypher 25 avec QPP}
+Avec les QPP, on obtient la requête suivante en Cypher 25 : 
+\begin{minted}[linenos, frame=lines]{cypher}
+MATCH p = ((:Station {zone: '5'})
+          -[c:CONNECTED_TO]->
+          (:Station {zone: '5'}))
+          {3,5}
+WHERE c[0].from_seq < c[1].from_seq < c[2].from_seq
+RETURN [node IN nodes(p) | node.name] AS itinéraire
+LIMIT 10
+\end{minted}
+
+Cela donne une écriture concise. 
+\subsubsection{Cypher 5 sans QPP}
+
+Sans QPP, l'écriture de la requête devient ardue.
+\begin{minted}[linenos, frame=lines]{cypher}
+// Longueur 3
+MATCH (a3:Station {zone: '5'})
+      -[r13:CONNECTED_TO]->(b3:Station {zone: '5'})
+      -[r23:CONNECTED_TO]->(c3:Station {zone: '5'})
+      -[r33:CONNECTED_TO]->(d3:Station {zone: '5'})
+WHERE r13.from_seq < r23.from_seq < r33.from_seq
+RETURN [a3.name, b3.name, c3.name, d3.name] AS itinéraire,
+       [r13.from_seq, r23.from_seq, r33.from_seq] AS séquences,
+       3 AS longueur
+
+UNION ALL
+
+// Longueur 4  
+MATCH (a4:Station {zone: '5'})
+      -[r14:CONNECTED_TO]->(b4:Station {zone: '5'})
+      -[r24:CONNECTED_TO]->(c4:Station {zone: '5'})
+      -[r34:CONNECTED_TO]->(d4:Station {zone: '5'})
+      -[r44:CONNECTED_TO]->(e4:Station {zone: '5'})
+WHERE r14.from_seq < r24.from_seq < r34.from_seq < r44.from_seq
+RETURN [a4.name, b4.name, c4.name, d4.name, e4.name] AS itinéraire,
+       [r14.from_seq, r24.from_seq, r34.from_seq, r44.from_seq] AS séquences,
+       4 AS longueur
+
+UNION ALL
+
+// Longueur 5
+MATCH (a5:Station {zone: '5'})
+      -[r15:CONNECTED_TO]->(b5:Station {zone: '5'})
+      -[r25:CONNECTED_TO]->(c5:Station {zone: '5'})
+      -[r35:CONNECTED_TO]->(d5:Station {zone: '5'})
+      -[r45:CONNECTED_TO]->(e5:Station {zone: '5'})
+      -[r55:CONNECTED_TO]->(f5:Station {zone: '5'})
+WHERE r15.from_seq < r25.from_seq < r35.from_seq < r45.from_seq < r55.from_seq
+RETURN [a5.name, b5.name, c5.name, d5.name, e5.name, f5.name] AS itinéraire,
+       [r15.from_seq, r25.from_seq, r35.from_seq, r45.from_seq, r55.from_seq] AS séquences,
+       5 AS longueur
+
+ORDER BY longueur
+LIMIT 10
+\end{minted}
+
+Il faut faire une union entre les chemins de taille 3, 4 et 5.
+\subsubsection{Analyse des plans d'exécution}
+
+Cypher 25 utilise Repeat(All, Trail) $\rightarrow$ Filter $\rightarrow$ Expand $\rightarrow$ NodeIndexSeek
+Cypher 5 utilise 3 branches (pour les chemins de longueur 3, 4 et 5) $\rightarrow$ Union $\rightarrow$ Top (ORDER BY)
+
+On a 800 accès DB pour Cypher 25, tandis que pour Cypher 5, 300k accès DB.
+Clairement la requête Cypher 25 est beaucoup plus efficace, mais aussi plus lisible.
+
+\subsection{Plus courts chemins}
+On illustrera avec les plus courts chemins non pondérés entre Gare du Nord et Cergy le Haut. 
+\subsubsection{Chemins non pondérés}
+En Cypher 5, avec shortestPath on obtient
+\begin{minted}[linenos, frame=lines]{cypher}
+MATCH (a:Station {name: "Gare du Nord"})
+MATCH (b:Station {name: "Cergy le Haut"})
+MATCH p = shortestPath((a)-[:CONNECTED_TO*]->(b))
+RETURN p, [node IN nodes(p) | node.name]
+\end{minted}
+
+Et en Cypher 25, avec SHORTEST k on obtient
+\begin{minted}[linenos, frame=lines]{cypher}
+MATCH (a:Station {name: "Gare du Nord"})
+MATCH (b:Station {name: "Cergy le Haut"})
+MATCH p = SHORTEST 1 (a)-[:CONNECTED_TO]->+(b)
+RETURN p;
+\end{minted}
+
+Avec GDS, avec la projection \texttt{stationsGraph} : 
+\begin{minted}[linenos, frame=lines]{cypher}
+MATCH (a:Station {name: "Gare du Nord"})
+MATCH (b:Station {name: "Cergy le Haut"})
+CALL gds.shortestPath.dijkstra.stream(
+  'stationsGraph',
+  {
+    sourceNode: a,
+    targetNodes: [b],
+    relationshipWeightProperty: null
+  }
+)
+YIELD totalCost, nodeIds
+RETURN
+  [id IN nodeIds | gds.util.asNode(id).name] AS stations, size(nodeIds) - 1 as nb_gares, totalCost;
+\end{minted}
+
+En mettant le poids des arêtes à null, on effectue un Dijkstra sans poids, et donc un BFS.
+
+Cypher 5 utilise shortestPath $\rightarrow$ MultiNodeIndexSeek
+Cypher 25 utilise StatefulShortestPath $\rightarrow$ NodeIndexSeek
+
+
+En regardant les plans, on voit que Cypher 5 utilise un BFS bidirectionnel car il regarde l'index du noeud de départ et d'arrivée alors que Cypher 25 utilise un BFS unidirectionnel, en regardant seulement l'index du noeud de départ. 
+
+Le BFS bidirectionnel part des deux noeuds et s'arrête uniquement quand les deux chemins se rencontrent et l'unidirectionnel part d'un noeud puis l'étend jusqu'à trouver le noeud d'arrivée. 
+
+Cypher 5 est plus efficace que 25 cette fois ci, mais GDS gagne sur tous les points.
+
+
+\subsubsection{Chemins pondérés}
+On distinguera les requêtes avec l'exemple du plus court chemin en utilisant le temps en minutes.
+
+
+En Cypher 25 on obtient avec une tentative manuelle, avec reduce
+\begin{minted}[linenos, frame=lines]{cypher}
+MATCH (start:Station {name:'Gare du Nord'})
+MATCH (end:Station {name:'Port Royal'})
+
+MATCH p = (start)-[:CONNECTED_TO]->{1,5}(end)
+WITH p,
+     reduce(cost = 0, r IN relationships(p) | cost + r.travel_time_min) AS totalCost
+ORDER BY totalCost
+LIMIT 1
+RETURN [n IN nodes(p) | n.name] AS path, totalCost
+\end{minted}
+
+On explore tous les chemins de longueur 1 à 5, puis calcule les coûts après avec reduce et ne garantit pas le plus court chemin pondéré.
+
+Avec GDS, on a la requête suivante
+\begin{minted}[linenos, frame=lines]{cypher}
+MATCH (a:Station {name: "Gare du Nord"})
+MATCH (b:Station {name: "Cergy le Haut"})
+CALL gds.shortestPath.dijkstra.stream(
+  'stationsDijkstra',
+  {
+    sourceNode: a,
+    targetNode: b,
+    relationshipWeightProperty: 'travel_time_min'
+  }
+)
+YIELD totalCost, nodeIds
+RETURN
+  totalCost AS total_travel_time,
+  [id IN nodeIds | gds.util.asNode(id).name] AS stations;
+\end{minted}
+
+Clairement GDS est meilleur.
+
+\subsubsection{implémentation récursive en SQL}
+
+\subsection{Implémentation d'algorithmes GDS en Cypher 25}
+\subsubsection{Single Source Shortest Path (SSSP)}
+\subsubsection{Random Walk}
+\subsubsection{Similarité: Overlap et Jaccard}
+
+\section{Conclusion}
+
+\end{document}
