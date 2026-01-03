@@ -12,7 +12,7 @@
 ]{geometry}
 \usepackage{amsmath}
 
-\title{Rapport de Bases de Données Spécialisés - Projet Neo4j}
+\title{Rapport de Bases de Données Spécialisés - Projet Nseo4j}
 \author{Mathaui Yves Abdorohmang, Eric Bu}
 \date{January 2026}
 
@@ -41,10 +41,10 @@ De ce fait, on pourra faire les comparaisons sous plusieurs axes différents: le
 
 Le dataset provient de \href{https://transport.data.gouv.fr/resources/67595}{transport.data.gouv}. Il contient des données sous format GTFS (General Transit Feed Specification). En particulier on retrouve par exemple :
 \begin{enumerate}
-    \item \texttt{stops.txt} : 5400+ gares d'Île-de-France
-    \item \texttt{routes.txt} : Les lignes de train d'Île-de-France (TER, RER, Transilien par exemple)
-    \item \texttt{stop\_times.txt} : L'entièreté des couples (gare\_depart, gare\_arrivee) de tous les trajets de la journée
-    \item \texttt{trips.txt} : Les codes missions des lignes, c'est-à-dire une portion de ligne qui peut être exécutée plusieurs fois dans la journée
+  \item \texttt{stops.txt} : 5400+ gares d'Île-de-France
+  \item \texttt{routes.txt} : Les lignes de train d'Île-de-France (TER, RER, Transilien par exemple)
+  \item \texttt{stop\_times.txt} : L'entièreté des couples (gare\_depart, gare\_arrivee) de tous les trajets de la journée
+  \item \texttt{trips.txt} : Les codes missions des lignes, c'est-à-dire une portion de ligne qui peut être exécutée plusieurs fois dans la journée
 \end{enumerate}
 
 \subsection{Stratégie de nettoyage de transformation}
@@ -113,9 +113,9 @@ def build_trip_connections(stdf):
 
 En groupant par \texttt{trip\_id}, nous garantissons que :
 \begin{enumerate}
-    \item Les connexions respectent l'ordre chronologique (\texttt{stop\_sequence} croissant)
-    \item Aucune connexion ne relie des trajets différents
-    \item Pas de boucles au sein d'un même trajet
+  \item Les connexions respectent l'ordre chronologique (\texttt{stop\_sequence} croissant)
+  \item Aucune connexion ne relie des trajets différents
+  \item Pas de boucles au sein d'un même trajet
 \end{enumerate}
 
 \subsubsection{Calcul des propriétés des arêtes}
@@ -123,24 +123,24 @@ En groupant par \texttt{trip\_id}, nous garantissons que :
 Pour chaque connexion, nous utilisons la formule de Haversine :
 
 \begin{itemize}
-    \item \textbf{Distance géographique} (formule de Haversine) :
+  \item \textbf{Distance géographique} (formule de Haversine) :
 \end{itemize}
 
 \begin{equation}
-d = 2R \arcsin\left(\sqrt{a}\right)
+  d = 2R \arcsin\left(\sqrt{a}\right)
 \end{equation}
 où
 \[
-a = \sin^2\left(\frac{\Delta\phi}{2}\right) + \cos(\phi_1)\cos(\phi_2)\sin^2\left(\frac{\Delta\lambda}{2}\right)
+  a = \sin^2\left(\frac{\Delta\phi}{2}\right) + \cos(\phi_1)\cos(\phi_2)\sin^2\left(\frac{\Delta\lambda}{2}\right)
 \]
 et
 \begin{itemize}
-    \item $d$ : distance entre les deux points (même unité que $R$)
-    \item $R$ : rayon de la Terre ($\approx 6\,371$ km)
-    \item $\phi_1, \phi_2$ : latitudes des point 1 et point 2 (en radians)
-    \item $\lambda_1, \lambda_2$ : longitudes des point 1 et point 2 (en radians)
-    \item $\Delta\phi = \phi_2 - \phi_1$ : différence de latitudes
-    \item $\Delta\lambda = \lambda_2 - \lambda_1$ : différence de longitudes
+  \item $d$ : distance entre les deux points (même unité que $R$)
+  \item $R$ : rayon de la Terre ($\approx 6\,371$ km)
+  \item $\phi_1, \phi_2$ : latitudes des point 1 et point 2 (en radians)
+  \item $\lambda_1, \lambda_2$ : longitudes des point 1 et point 2 (en radians)
+  \item $\Delta\phi = \phi_2 - \phi_1$ : différence de latitudes
+  \item $\Delta\lambda = \lambda_2 - \lambda_1$ : différence de longitudes
 \end{itemize}
 
 
@@ -158,8 +158,8 @@ def haversine(lat1, lon1, lat2, lon2):
 
 Ensuite nous décidons de construire des colonnes supplémentaires sur la base de :
 \begin{itemize}
-    \item Temps de trajet : différence entre \texttt{arrival\_time} et \texttt{departure\_time}
-    \item Timestamps : conversion en secondes depuis minuit pour Neo4j
+  \item Temps de trajet : différence entre \texttt{arrival\_time} et \texttt{departure\_time}
+  \item Timestamps : conversion en secondes depuis minuit pour Neo4j
 \end{itemize}
 
 \begin{minted}[linenos, frame=lines]{python}
@@ -201,27 +201,27 @@ Le modèle graphe repose sur deux types de nœuds et deux types de relations :
 
 \textbf{Nœuds :}
 \begin{itemize}
-    \item \texttt{Station} : représente une gare avec ses propriétés géographiques (latitude, longitude) et tarifaires (zone)
-    \item \texttt{Line} : représente une ligne de transport (RER, train, bus)
+  \item \texttt{Station} : représente une gare avec ses propriétés géographiques (latitude, longitude) et tarifaires (zone)
+  \item \texttt{Line} : représente une ligne de transport (RER, train, bus)
 \end{itemize}
 
 \textbf{Relations :}
 \begin{itemize}
-    \item \texttt{CONNECTED\_TO} : connexion directe entre deux stations consécutives, avec propriétés temporelles et spatiales
-    \item \texttt{ON\_LINE} : appartenance d'une station à une ligne
+  \item \texttt{CONNECTED\_TO} : connexion directe entre deux stations consécutives, avec propriétés temporelles et spatiales
+  \item \texttt{ON\_LINE} : appartenance d'une station à une ligne
 \end{itemize}
 
 \begin{figure}[h]
-\centering
-\begin{tikzpicture}[node distance=3cm]
+  \centering
+  \begin{tikzpicture}[node distance=3cm]
     \node[draw, circle] (s1) {Station};
     \node[draw, circle, right of=s1] (s2) {Station};
     \node[draw, circle, below of=s1] (l) {Line};
-    
+
     \draw[->, thick] (s1) -- node[above] {\small CONNECTED\_TO} (s2);
     \draw[->, thick] (s1) -- node[left] {\small ON\_LINE} (l);
-\end{tikzpicture}
-\caption{Schéma du modèle graphe Neo4j}
+  \end{tikzpicture}
+  \caption{Schéma du modèle graphe Neo4j}
 \end{figure}
 
 \subsubsection{Propriétés des arêtes}
@@ -229,22 +229,22 @@ Le modèle graphe repose sur deux types de nœuds et deux types de relations :
 La relation \texttt{CONNECTED\_TO} contient les propriétés essentielles pour les analyses de chemins :
 
 \begin{table}[h]
-\centering
-\caption{Propriétés de CONNECTED\_TO}
-\begin{tabular}{|l|l|p{5cm}|}
-\hline
-\textbf{Propriété} & \textbf{Type} & \textbf{Usage} \\
-\hline
-\texttt{from\_seq} & Integer & Position dans le parcours (ordre croissant garanti) \\
-\texttt{to\_seq} & Integer & Position suivante \\
-\texttt{departure\_time} & Integer & Horaire départ (secondes depuis minuit) \\
-\texttt{arrival\_time} & Integer & Horaire arrivée \\
-\texttt{travel\_time\_min} & Integer & Durée du trajet \\
-\texttt{distance\_km} & Float & Distance géographique \\
-\texttt{line\_id} & String & Identifiant de la ligne \\
-\texttt{direction\_id} & Integer & Sens du trajet (0 ou 1) \\
-\hline
-\end{tabular}
+  \centering
+  \caption{Propriétés de CONNECTED\_TO}
+  \begin{tabular}{|l|l|p{5cm}|}
+    \hline
+    \textbf{Propriété}         & \textbf{Type} & \textbf{Usage}                                      \\
+    \hline
+    \texttt{from\_seq}         & Integer       & Position dans le parcours (ordre croissant garanti) \\
+    \texttt{to\_seq}           & Integer       & Position suivante                                   \\
+    \texttt{departure\_time}   & Integer       & Horaire départ (secondes depuis minuit)             \\
+    \texttt{arrival\_time}     & Integer       & Horaire arrivée                                     \\
+    \texttt{travel\_time\_min} & Integer       & Durée du trajet                                     \\
+    \texttt{distance\_km}      & Float         & Distance géographique                               \\
+    \texttt{line\_id}          & String        & Identifiant de la ligne                             \\
+    \texttt{direction\_id}     & Integer       & Sens du trajet (0 ou 1)                             \\
+    \hline
+  \end{tabular}
 \end{table}
 
 Ces propriétés permettent d'exprimer des contraintes complexes : chemins avec \texttt{from\_seq} croissant (pas de boucles), chemins avec \texttt{departure\_time} croissant (contrainte temporelle), ou encore filtres par ligne pour compter les changements.
@@ -259,16 +259,16 @@ CREATE CONSTRAINT line_id_unique FOR (l:Line) REQUIRE l.id IS UNIQUE;
 
 \textbf{Index sur nœuds :}
 \begin{itemize}
-    \item \texttt{station\_name\_index} : recherches par nom de gare
-    \item \texttt{station\_zone\_index} : filtres par zone tarifaire (requêtes QPP)
-    \item \texttt{line\_type\_index} : filtres par type de ligne (Train/Bus)
+  \item \texttt{station\_name\_index} : recherches par nom de gare
+  \item \texttt{station\_zone\_index} : filtres par zone tarifaire (requêtes QPP)
+  \item \texttt{line\_type\_index} : filtres par type de ligne (Train/Bus)
 \end{itemize}
 
 \textbf{Index sur relations :}
 \begin{itemize}
-    \item \texttt{from\_seq\_index} : propriétés d'arêtes croissantes
-    \item \texttt{departure\_time\_index} / \texttt{arrival\_time\_index} : contraintes temporelles
-    \item \texttt{line\_id\_index} : comptage de changements de ligne
+  \item \texttt{from\_seq\_index} : propriétés d'arêtes croissantes
+  \item \texttt{departure\_time\_index} / \texttt{arrival\_time\_index} : contraintes temporelles
+  \item \texttt{line\_id\_index} : comptage de changements de ligne
 \end{itemize}
 
 \subsubsection{Stratégie d'import}
@@ -329,12 +329,89 @@ CREATE (s)-[:ON_LINE]->(l);
 
 \subsection{Modèle relationnel avec PostgreSQL}
 
+Le schéma relationnel reproduit fidèlement le modèle graphe Neo4j :
+
 \subsubsection{Schéma des tables}
+
+\begin{table}[h]
+  \centering
+  \caption{Schéma PostgreSQL - Tables principales}
+  \begin{tabular}{|l|l|l|}
+    \hline
+    \textbf{Table}          & \textbf{Colonnes clés}                                      & \textbf{Rôle}        \\
+    \hline
+    \texttt{stations}       & \texttt{id, name, zone\_id, latitude, longitude}            & Nœuds Station        \\
+    \texttt{lignes}         & \texttt{id, name, type}                                     & Nœuds Line           \\
+    \texttt{connections}    & \texttt{gare1\_id, gare2\_id, from\_seq, travel\_time\_min} & Arêtes CONNECTED\_TO \\
+    \texttt{station\_ligne} & \texttt{id\_gare, id\_ligne}                                & Arêtes ON\_LINE      \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{minted}[linenos, frame=lines]{sql}
+-- Schéma principal (extrait dm_pg.sql)
+CREATE TABLE transport.stations (
+    id VARCHAR(100) PRIMARY KEY,
+    name VARCHAR(255),
+    latitude DOUBLE PRECISION,
+    longitude DOUBLE PRECISION,
+    zone_id VARCHAR(10)
+);
+
+CREATE TABLE transport.connections (
+    id SERIAL PRIMARY KEY,
+    gare1_id VARCHAR REFERENCES transport.stations(id),
+    gare2_id VARCHAR REFERENCES transport.stations(id),
+    from_seq INTEGER,
+    travel_time_min INTEGER,
+    distance_km DOUBLE PRECISION
+);
+
+CREATE TABLE transport.station_ligne (
+    station_id VARCHAR(100),
+    ligne_id VARCHAR(100),
+    PRIMARY KEY (station_id, ligne_id)
+);
+
+CREATE TABLE transport.lignes (
+    id VARCHAR(100) PRIMARY KEY,
+    short_name VARCHAR(50),
+    name VARCHAR(255),
+    type VARCHAR(20)
+);
+\end{minted}
 
 \subsubsection{Contraintes et index}
 
+\begin{itemize}
+  \item \textbf{Contraintes} : PK \texttt{id} sur stations, FK \texttt{gare1\_id/gare2\_id} vers stations
+  \item \textbf{Index principaux} :
+        \begin{itemize}
+          \item \texttt{idx\_stations\_name} : recherches par nom de gare
+          \item \texttt{idx\_stations\_zone} : filtres QPP zone 5
+          \item \texttt{idx\_connections\_gare1} : expansion BFS/Dijkstra
+          \item \texttt{idx\_connections\_from\_seq} : propriétés croissantes
+        \end{itemize}
+\end{itemize}
+
+\begin{minted}[frame=lines]{sql}
+-- Index critiques pour performance graphe
+CREATE INDEX idx_stations_name ON transport.stations(name);
+CREATE INDEX idx_stations_zone ON transport.stations(zone_id);
+CREATE INDEX idx_connections_gare1 ON transport.connections(gare1_id);
+CREATE INDEX idx_connections_from_seq ON transport.connections(from_seq);
+\end{minted}
+
 \subsubsection{Stratégie d'import}
 
+Import via \texttt{\textbackslash copy} depuis les CSV GTFS enrichis (3.3k connexions uniques) :
+
+\begin{minted}[frame=lines]{sql}
+\copy transport.stops_raw FROM 'stops.txt' CSV HEADER;
+\copy transport.routes_raw FROM 'routes.txt' CSV HEADER;
+\copy transport.correspondances_raw FROM 'correspondances.csv' CSV HEADER;
+\copy transport.connections_raw FROM 'connections.csv' CSV HEADER;
+\end{minted}
 
 \section{Requêtes et analyse comparative}
 
@@ -361,7 +438,7 @@ LIMIT 20
 On a limité la longueur à 8 car au-delà, la requête commencait à prendre du temps.
 
 \subsubsection{Cypher 25 avec allReduce}
-En Cypher 25, la fonction \texttt{allReduce} permet de grandement simplifier la syntaxe. L'idée est de stocker un accumulateur et un certain prédicat sur celui-ci doit être satisfait tout le long du parcours. 
+En Cypher 25, la fonction \texttt{allReduce} permet de grandement simplifier la syntaxe. L'idée est de stocker un accumulateur et un certain prédicat sur celui-ci doit être satisfait tout le long du parcours.
 \begin{minted}[linenos, frame=lines]{cypher}
 CYPHER 25
 MATCH p = (()-[c:CONNECTED_TO]->()){10}
@@ -379,11 +456,52 @@ LIMIT 20
 On garde une liste de deux valeurs pour comparer les éléments deux à deux lors du parcours.
 
 \subsubsection{SQL récursif avec WITH RECURSIVE}
+
+L'équivalent SQL utilise un CTE récursif avec contrainte \texttt{from\_seq} strictement croissant :
+
+\begin{minted}[linenos, frame=lines, fontsize=\footnotesize]{sql}
+EXPLAIN (ANALYZE, BUFFERS)
+WITH RECURSIVE chemins AS (
+  SELECT
+    c.gare1_id, c.gare2_id,
+    ARRAY[c.gare1_id, c.gare2_id]::varchar[] AS path_nodes,
+    ARRAY[c.from_seq]::integer[] AS seqs,
+    1 AS depth
+  FROM transport.connections c
+  WHERE c.from_seq IS NOT NULL
+
+  UNION ALL
+
+  SELECT
+    nxt.gare1_id, nxt.gare2_id,
+    ch.path_nodes || nxt.gare2_id,
+    ch.seqs || nxt.from_seq,
+    ch.depth + 1
+  FROM chemins ch
+  JOIN transport.connections nxt ON nxt.gare1_id = ch.gare2_id
+  WHERE ch.depth < 6
+    AND nxt.from_seq > ch.seqs[array_length(ch.seqs, 1)]
+),
+limited AS (SELECT * FROM chemins LIMIT 10000)
+SELECT DISTINCT
+  array_agg(s.name ORDER BY idx) AS gares,
+  l.depth AS longueur,
+  l.seqs AS from_seqs
+FROM limited l
+JOIN LATERAL unnest(l.path_nodes) WITH ORDINALITY AS u(node_id, idx) ON true
+JOIN transport.stations s ON s.id = u.node_id
+GROUP BY l.path_nodes, l.depth, l.seqs
+LIMIT 20;
+\end{minted}
+
+SQL nécessite \texttt{depth < 6} et \texttt{LIMIT 10000} explicites pour éviter l'explosion combinatoire.
+
 \subsubsection{Analyse des plans d'exécution}
 La requête Cypher 25 utilise le plan suivant :
 Repeat(All, Trail) $\rightarrow$ Filter $\rightarrow$ Projection $\rightarrow$ Expand $\rightarrow$ Argument
 
 Et la requête Cypher 5 utilise : VarLengthExpand $\rightarrow$ Apply $\rightarrow$ Anti $\rightarrow$ Limit $\rightarrow$ Filter $\rightarrow$ Unwind
+L'équivalent SQL utilise : Recursive Union $\rightarrow$ Hash Join + Filter from\_seq $\rightarrow$ GroupAggregate
 
 Cypher 5 est bien plus lent que 25 car le filtrage se fait après l'expansion pour le premier (8M+ d'accès DB) alors qu'il se fait plutôt pendant l'expansion dans le deuxième cas (1.7k accès DB).
 \subsubsection{Comparaison des performances}
@@ -391,7 +509,7 @@ Cypher 5 est bien plus lent que 25 car le filtrage se fait après l'expansion po
 \subsection{Quantified Path Patterns}
 On prendra l'exemple ici des chemins avec toutes les gares de zone 5 de longueur 3 à 5.
 \subsubsection{Cypher 25 avec QPP}
-Avec les QPP, on obtient la requête suivante en Cypher 25 : 
+Avec les QPP, on obtient la requête suivante en Cypher 25 :
 \begin{minted}[linenos, frame=lines]{cypher}
 MATCH p = ((:Station {zone: '5'})
           -[c:CONNECTED_TO]->
@@ -402,7 +520,7 @@ RETURN [node IN nodes(p) | node.name] AS itinéraire
 LIMIT 10
 \end{minted}
 
-Cela donne une écriture concise. 
+Cela donne une écriture concise.
 \subsubsection{Cypher 5 sans QPP}
 
 Sans QPP, l'écriture de la requête devient ardue.
@@ -449,16 +567,61 @@ LIMIT 10
 \end{minted}
 
 Il faut faire une union entre les chemins de taille 3, 4 et 5.
+
+\subsubsection{SQL récursif avec WITH RECURSIVE}
+
+En SQL, l'équivalent des QPP (chemins en zone 5 de longueur 3 à 5 avec \texttt{from\_seq} croissant) s'exprime aussi via un CTE récursif :
+
+\begin{minted}[linenos, frame=lines, fontsize=\footnotesize]{sql}
+EXPLAIN (ANALYZE, BUFFERS)
+WITH RECURSIVE qpp_zone5 AS (
+  SELECT
+    c.gare1_id, c.gare2_id,
+    ARRAY[c.gare1_id, c.gare2_id]::varchar[] AS path_nodes,
+    ARRAY[c.from_seq]::integer[] AS seqs,
+    1 AS depth
+  FROM transport.connections c
+  JOIN transport.stations s1 ON s1.id = c.gare1_id AND s1.zone_id = '5'
+  JOIN transport.stations s2 ON s2.id = c.gare2_id AND s2.zone_id = '5'
+  WHERE c.from_seq IS NOT NULL
+
+  UNION ALL
+
+  SELECT
+    nxt.gare1_id, nxt.gare2_id,
+    qpp.path_nodes || nxt.gare2_id,
+    qpp.seqs || nxt.from_seq,
+    qpp.depth + 1
+  FROM qpp_zone5 qpp
+  JOIN transport.connections nxt ON nxt.gare1_id = qpp.gare2_id
+  JOIN transport.stations s_to ON s_to.id = nxt.gare2_id AND s_to.zone_id = '5'
+  WHERE qpp.depth BETWEEN 1 AND 4
+    AND nxt.from_seq > qpp.seqs[array_length(qpp.seqs, 1)]
+)
+SELECT
+  array_agg(s.name ORDER BY idx) AS itineraire,
+  qpp.seqs AS sequences,
+  qpp.depth + 1 AS longueur_gares
+FROM qpp_zone5 qpp
+JOIN LATERAL unnest(qpp.path_nodes) WITH ORDINALITY AS u(node_id, idx) ON true
+JOIN transport.stations s ON s.id = u.node_id
+GROUP BY qpp.path_nodes, qpp.seqs, qpp.depth
+ORDER BY longueur_gares
+LIMIT 10;
+\end{minted}
+Remplace le QPP natif par une récursion bornée sur la zone 5.
+
 \subsubsection{Analyse des plans d'exécution}
 
-Cypher 25 utilise Repeat(All, Trail) $\rightarrow$ Filter $\rightarrow$ Expand $\rightarrow$ NodeIndexSeek
-Cypher 5 utilise 3 branches (pour les chemins de longueur 3, 4 et 5) $\rightarrow$ Union $\rightarrow$ Top (ORDER BY)
+Cypher 25 utilise Repeat(All, Trail) $\rightarrow$ Filter $\rightarrow$ Expand $\rightarrow$ NodeIndexSeek.
+Cypher 5 utilise 3 branches (pour les chemins de longueur 3, 4 et 5) $\rightarrow$ Union $\rightarrow$ Top (ORDER BY).
+PostgreSQL utilise Recursive Union filtré sur zone\_id = '5' et from\_seq croissant.
 
 On a 800 accès DB pour Cypher 25, tandis que pour Cypher 5, 300k accès DB.
 Clairement la requête Cypher 25 est beaucoup plus efficace, mais aussi plus lisible.
 
 \subsection{Plus courts chemins}
-On illustrera avec les plus courts chemins non pondérés entre Gare du Nord et Cergy le Haut. 
+On illustrera avec les plus courts chemins non pondérés entre Gare du Nord et Cergy le Haut.
 \subsubsection{Chemins non pondérés}
 En Cypher 5, avec shortestPath on obtient
 \begin{minted}[linenos, frame=lines]{cypher}
@@ -476,7 +639,7 @@ MATCH p = SHORTEST 1 (a)-[:CONNECTED_TO]->+(b)
 RETURN p;
 \end{minted}
 
-Avec GDS, avec la projection \texttt{stationsGraph} : 
+Avec GDS, avec la projection \texttt{stationsGraph} :
 \begin{minted}[linenos, frame=lines]{cypher}
 MATCH (a:Station {name: "Gare du Nord"})
 MATCH (b:Station {name: "Cergy le Haut"})
@@ -499,9 +662,9 @@ Cypher 5 utilise shortestPath $\rightarrow$ MultiNodeIndexSeek
 Cypher 25 utilise StatefulShortestPath $\rightarrow$ NodeIndexSeek
 
 
-En regardant les plans, on voit que Cypher 5 utilise un BFS bidirectionnel car il regarde l'index du noeud de départ et d'arrivée alors que Cypher 25 utilise un BFS unidirectionnel, en regardant seulement l'index du noeud de départ. 
+En regardant les plans, on voit que Cypher 5 utilise un BFS bidirectionnel car il regarde l'index du noeud de départ et d'arrivée alors que Cypher 25 utilise un BFS unidirectionnel, en regardant seulement l'index du noeud de départ.
 
-Le BFS bidirectionnel part des deux noeuds et s'arrête uniquement quand les deux chemins se rencontrent et l'unidirectionnel part d'un noeud puis l'étend jusqu'à trouver le noeud d'arrivée. 
+Le BFS bidirectionnel part des deux noeuds et s'arrête uniquement quand les deux chemins se rencontrent et l'unidirectionnel part d'un noeud puis l'étend jusqu'à trouver le noeud d'arrivée.
 
 Cypher 5 est plus efficace que 25 cette fois ci, mais GDS gagne sur tous les points.
 
@@ -547,6 +710,44 @@ Clairement GDS est meilleur.
 
 \subsubsection{Implémentation récursive en SQL}
 
+Plus court chemin en nombre de sauts (Gare du Nord → Cergy le Haut) :
+
+\begin{minted}[linenos, frame=lines, fontsize=\footnotesize]{sql}
+EXPLAIN (ANALYZE, BUFFERS)
+WITH RECURSIVE bfs AS (
+  SELECT
+    s_start.id AS current_id,
+    ARRAY[s_start.id]::varchar[] AS path_nodes,
+    0 AS depth
+  FROM transport.stations s_start
+  WHERE s_start.name = 'Gare du Nord'
+
+  UNION ALL
+
+  SELECT
+    c.gare2_id AS current_id,
+    bfs.path_nodes || c.gare2_id AS path_nodes,
+    bfs.depth + 1 AS depth
+  FROM bfs
+  JOIN transport.connections c ON c.gare1_id = bfs.current_id
+  WHERE NOT c.gare2_id = ANY(bfs.path_nodes)
+    AND bfs.depth < 6
+)
+SELECT
+  array_agg(s.name ORDER BY idx) AS chemin,
+  bfs.depth AS nb_sauts,
+  bfs.path_nodes  -- Ajout pour GROUP BY
+FROM bfs
+JOIN transport.stations s_target ON s_target.name = 'Cergy le Haut'
+JOIN LATERAL unnest(bfs.path_nodes) WITH ORDINALITY AS u(node_id, idx) ON true
+JOIN transport.stations s ON s.id = u.node_id
+WHERE bfs.current_id = s_target.id
+GROUP BY bfs.path_nodes, bfs.depth
+ORDER BY nb_sauts
+LIMIT 1;
+\end{minted}
+Il faut fixer une profondeur maximale pour éviter l’explosion combinatoire.
+
 \subsection{Implémentation d'algorithmes GDS en Cypher 25}
 L'objectif ici est de décrire des implémentations des algorithmes de GDS en Cypher 25. On verra que dans tous les cas, GDS l'emporte haut la main contre Cypher 25.
 \subsubsection{Single Source Shortest Path (SSSP)}
@@ -564,7 +765,7 @@ ORDER BY travel_time;
 
 On a dû limiter la longueur des chemins à 5 pour que la requête termine. C'est clairement un indicateur de complexité : on est sur un BFS unidirectionnel comme vu plus tôt.
 
-Avec GDS : 
+Avec GDS :
 \begin{minted}[linenos, frame=lines]{cypher}
 MATCH (a:Station {name: "Dreux"})
 CALL gds.allShortestPaths.dijkstra.stream(
@@ -584,7 +785,7 @@ RETURN
 \subsubsection{Random Walk}
 L'algorihme de Random Walk (i.e. Marche Aléatoire) retourne pour un k donné, un chemin aléatoire de longueur k.
 
-En Cypher 25 : 
+En Cypher 25 :
 \begin{minted}[linenos, frame=lines]{cypher}
 MATCH p = 
 (s:Station {name:'La Verrière'})-[:CONNECTED_TO]->{1,8}(n)
@@ -595,7 +796,7 @@ LIMIT 1
 
 Comme vu avant, le fait de définir une borne supérieure permet à la requête de voir le bout du tunnel.
 
-Avec GDS : 
+Avec GDS :
 \begin{minted}[linenos, frame=lines]{cypher}
 MATCH (a:Station {name: "La Verrière"})
 CALL gds.randomWalk.stream(
@@ -612,20 +813,20 @@ RETURN
   [id IN nodeIds | gds.util.asNode(id).name] AS stations;
 \end{minted}
 \subsubsection{Similarité: Overlap et Jaccard}
-La similarité entre deux noeuds est définie comme telle : 
+La similarité entre deux noeuds est définie comme telle :
 
 % Indice de Jaccard
 \begin{equation}
-J(u, v) = \frac{|N(u) \cap N(v)|}{|N(u) \cup N(v)|}
+  J(u, v) = \frac{|N(u) \cap N(v)|}{|N(u) \cup N(v)|}
 \end{equation}
 où $N(u)$ représente l'ensemble des voisins du nœud $u$.
 
 % Overlap par le minimum
 \begin{equation}
-\text{Overlap}_{\min}(u, v) = \frac{|N(u) \cap N(v)|}{\min(|N(u)|, |N(v)|)}
+  \text{Overlap}_{\min}(u, v) = \frac{|N(u) \cap N(v)|}{\min(|N(u)|, |N(v)|)}
 \end{equation}
 
-Voici l'implémentation des deux similarités en Cypher 25 : 
+Voici l'implémentation des deux similarités en Cypher 25 :
 \begin{minted}[linenos, frame=lines]{cypher}
 // Jaccard
 MATCH (a:Station {zone:'1'})-[:CONNECTED_TO]-(n)
@@ -667,7 +868,7 @@ ORDER BY overlapCoefficient DESC
 LIMIT 10;
 \end{minted}
 
-Et avec GDS : 
+Et avec GDS :
 \begin{minted}[linenos, frame=lines]{cypher}
 // Overlap
 MATCH (a:Station {name: "La Verrière"})
