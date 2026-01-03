@@ -10,6 +10,7 @@
     bottom=2cm,    % Marge basse
     includefoot    % Inclusion pied de page
 ]{geometry}
+\usepackage{amsmath}
 
 \title{Rapport de Bases de Données Spécialisés - Projet Neo4j}
 \author{Mathaui Yves Abdorohmang, Eric Bu}
@@ -544,12 +545,156 @@ RETURN
 
 Clairement GDS est meilleur.
 
-\subsubsection{implémentation récursive en SQL}
+\subsubsection{Implémentation récursive en SQL}
 
 \subsection{Implémentation d'algorithmes GDS en Cypher 25}
+L'objectif ici est de décrire des implémentations des algorithmes de GDS en Cypher 25. On verra que dans tous les cas, GDS l'emporte haut la main contre Cypher 25.
 \subsubsection{Single Source Shortest Path (SSSP)}
+L'algorihme SSSP détermine les plus courts chemins entre un noeud et les autres.
+
+En Cypher 25, on aurait
+\begin{minted}[linenos, frame=lines]{cypher}
+MATCH (s:Station {name:'Dreux'})
+MATCH p = (s)-[:CONNECTED_TO]->{1,5}(t)
+WITH t, 
+     min(reduce(cost = 0, r IN relationships(p) | cost + r.travel_time_min)) AS travel_time
+RETURN t.name, travel_time
+ORDER BY travel_time;
+\end{minted}
+
+On a dû limiter la longueur des chemins à 5 pour que la requête termine. C'est clairement un indicateur de complexité : on est sur un BFS unidirectionnel comme vu plus tôt.
+
+Avec GDS : 
+\begin{minted}[linenos, frame=lines]{cypher}
+MATCH (a:Station {name: "Dreux"})
+CALL gds.allShortestPaths.dijkstra.stream(
+  'stationsDijkstra',
+  {
+    sourceNode: a,
+    relationshipWeightProperty: 'travel_time_min'
+  }
+)
+YIELD targetNode, totalCost, nodeIds
+RETURN
+  targetNode,
+  totalCost AS total_travel_time,
+  [id IN nodeIds | gds.util.asNode(id).name] AS stations;
+    
+\end{minted}
 \subsubsection{Random Walk}
+L'algorihme de Random Walk (i.e. Marche Aléatoire) retourne pour un k donné, un chemin aléatoire de longueur k.
+
+En Cypher 25 : 
+\begin{minted}[linenos, frame=lines]{cypher}
+MATCH p = 
+(s:Station {name:'La Verrière'})-[:CONNECTED_TO]->{1,8}(n)
+RETURN p, [node in nodes(p) | node.name] AS gares
+ORDER BY rand()
+LIMIT 1
+\end{minted}
+
+Comme vu avant, le fait de définir une borne supérieure permet à la requête de voir le bout du tunnel.
+
+Avec GDS : 
+\begin{minted}[linenos, frame=lines]{cypher}
+MATCH (a:Station {name: "La Verrière"})
+CALL gds.randomWalk.stream(
+  'stationsDijkstra',
+  {
+    sourceNodes: [a],
+    relationshipWeightProperty: 'travel_time_min',
+    walkLength: 7
+  }
+)
+YIELD nodeIds, path
+RETURN
+  path,
+  [id IN nodeIds | gds.util.asNode(id).name] AS stations;
+\end{minted}
 \subsubsection{Similarité: Overlap et Jaccard}
+La similarité entre deux noeuds est définie comme telle : 
+
+% Indice de Jaccard
+\begin{equation}
+J(u, v) = \frac{|N(u) \cap N(v)|}{|N(u) \cup N(v)|}
+\end{equation}
+où $N(u)$ représente l'ensemble des voisins du nœud $u$.
+
+% Overlap par le minimum
+\begin{equation}
+\text{Overlap}_{\min}(u, v) = \frac{|N(u) \cap N(v)|}{\min(|N(u)|, |N(v)|)}
+\end{equation}
+
+Voici l'implémentation des deux similarités en Cypher 25 : 
+\begin{minted}[linenos, frame=lines]{cypher}
+// Jaccard
+MATCH (a:Station {zone:'1'})-[:CONNECTED_TO]-(n)
+WITH a, collect(DISTINCT n) AS neighbors_a
+MATCH (b:Station {zone:'1'})-[:CONNECTED_TO]-(m)
+WHERE a <> b
+WITH a, b, neighbors_a, collect(DISTINCT m) AS neighbors_b
+WITH a, b,
+     size([x IN neighbors_a WHERE x IN neighbors_b]) AS inter,
+     size(neighbors_a) AS deg_a,
+     size(neighbors_b) AS deg_b
+WHERE inter > 0
+RETURN
+  a.name AS station_a,
+  b.name AS station_b,
+  1.0 * inter / (deg_a + deg_b - inter) AS jaccard
+ORDER BY jaccard DESC
+LIMIT 10;
+
+// Overlap
+MATCH (a:Station {zone:'1'})-[:CONNECTED_TO]-(n)
+WITH a, collect(DISTINCT n) AS neighbors_a
+MATCH (b:Station {zone:'1'})-[:CONNECTED_TO]-(m)
+WHERE a <> b
+WITH a, b,
+     neighbors_a,
+     collect(DISTINCT m) AS neighbors_b
+WITH a, b,
+     size([x IN neighbors_a WHERE x IN neighbors_b]) AS inter,
+     size(neighbors_a) AS deg_a,
+     size(neighbors_b) AS deg_b
+WHERE inter > 0 AND deg_a > 0 AND deg_b > 0
+RETURN
+  a.name AS station_a,
+  b.name AS station_b,
+  1.0 * inter / CASE WHEN deg_a < deg_b THEN deg_a ELSE deg_b END
+  AS overlapCoefficient
+ORDER BY overlapCoefficient DESC
+LIMIT 10;
+\end{minted}
+
+Et avec GDS : 
+\begin{minted}[linenos, frame=lines]{cypher}
+// Overlap
+MATCH (a:Station {name: "La Verrière"})
+CALL gds.nodeSimilarity.stream(
+  'stationsDijkstra',
+  {
+    similarityMetric : 'OVERLAP'
+  }
+)
+YIELD node1, node2, similarity
+RETURN gds.util.asNode(node1).name AS gare1,
+gds.util.asNode(node2).name AS gare2, similarity
+ORDER BY similarity DESC
+
+// Jaccard
+MATCH (a:Station {name: "La Verrière"})
+CALL gds.nodeSimilarity.stream(
+  'stationsDijkstra',
+  {
+    similarityMetric : 'JACCARD'
+  }
+)
+YIELD node1, node2, similarity
+RETURN gds.util.asNode(node1).name AS gare1,
+gds.util.asNode(node2).name AS gare2, similarity
+ORDER BY similarity DESC
+\end{minted}
 
 \section{Conclusion}
 
