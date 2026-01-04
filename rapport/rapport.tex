@@ -12,7 +12,7 @@
 ]{geometry}
 \usepackage{amsmath}
 
-\title{Rapport de Bases de Données Spécialisés - Projet Nseo4j}
+\title{Rapport de Bases de Données Spécialisés - Projet Neo4j}
 \author{Mathaui Yves Abdorohmang, Eric Bu}
 \date{January 2026}
 
@@ -213,7 +213,7 @@ Le modèle graphe repose sur deux types de nœuds et deux types de relations :
 
 \begin{figure}[h]
   \centering
-  \begin{tikzpicture}[node distance=3cm]
+  \begin{tikzpicture}[node distance=5cm]
     \node[draw, circle] (s1) {Station};
     \node[draw, circle, right of=s1] (s2) {Station};
     \node[draw, circle, below of=s1] (l) {Line};
@@ -302,6 +302,23 @@ Le type GTFS \texttt{route\_type} est normalisé en catégories lisibles (2=Trai
 
 \textbf{4. Contraintes et index :} Créés immédiatement après les nœuds pour accélérer les \texttt{MATCH} suivants.
 
+\begin{minted}[frame=lines]{cypher}
+CREATE CONSTRAINT line_id_unique IF NOT EXISTS 
+FOR (l:Line) REQUIRE l.id IS UNIQUE;
+
+CREATE INDEX line_type_index IF NOT EXISTS 
+FOR (l:Line) ON l.type;
+
+CREATE CONSTRAINT station_id_unique IF NOT EXISTS 
+FOR (s:Station) REQUIRE s.id IS UNIQUE;
+
+CREATE INDEX station_name_index IF NOT EXISTS 
+FOR (s:Station) ON s.name;
+
+CREATE INDEX station_zone_index IF NOT EXISTS 
+FOR (s:Station) ON s.zone;
+\end{minted}
+
 \textbf{5. Relations CONNECTED\_TO :}
 \begin{minted}[frame=lines]{cypher}
 LOAD CSV WITH HEADERS FROM 'file:/connections.csv' AS row
@@ -317,6 +334,21 @@ CREATE (from)-[:CONNECTED_TO {
     from_seq: toInteger(row.from_seq),
     to_seq: toInteger(row.to_seq)
 }]->(to);
+
+// Index pour les requêtes temporelles
+CREATE INDEX departure_time_index IF NOT EXISTS 
+FOR ()-[c:CONNECTED_TO]-() ON c.departure_time;
+
+CREATE INDEX arrival_time_index IF NOT EXISTS 
+FOR ()-[c:CONNECTED_TO]-() ON c.arrival_time;
+
+// Index pour les requêtes par ligne
+CREATE INDEX connection_line_index IF NOT EXISTS 
+FOR ()-[c:CONNECTED_TO]-() ON c.line_id;
+
+// Index pour les séquences (ordre)
+CREATE INDEX from_seq_index IF NOT EXISTS 
+FOR ()-[c:CONNECTED_TO]-() ON c.from_seq;
 \end{minted}
 
 \textbf{6. Relations ON\_LINE :}
@@ -504,7 +536,8 @@ Et la requête Cypher 5 utilise : VarLengthExpand $\rightarrow$ Apply $\rightarr
 L'équivalent SQL utilise : Recursive Union $\rightarrow$ Hash Join + Filter from\_seq $\rightarrow$ GroupAggregate
 
 Cypher 5 est bien plus lent que 25 car le filtrage se fait après l'expansion pour le premier (8M+ d'accès DB) alors qu'il se fait plutôt pendant l'expansion dans le deuxième cas (1.7k accès DB).
-\subsubsection{Comparaison des performances}
+
+SQL est meilleur que Cypher 5 car la requête filtre pendant l'expansion avec \texttt{WHERE nxt.from\_seq > ch.seqs[...]} mais performe moins bien face à Cypher 25.
 
 \subsection{Quantified Path Patterns}
 On prendra l'exemple ici des chemins avec toutes les gares de zone 5 de longueur 3 à 5.
@@ -614,13 +647,18 @@ Remplace le QPP natif par une récursion bornée sur la zone 5.
 \subsubsection{Analyse des plans d'exécution}
 
 Cypher 25 utilise Repeat(All, Trail) $\rightarrow$ Filter $\rightarrow$ Expand $\rightarrow$ NodeIndexSeek.
+
 Cypher 5 utilise 3 branches (pour les chemins de longueur 3, 4 et 5) $\rightarrow$ Union $\rightarrow$ Top (ORDER BY).
-PostgreSQL utilise Recursive Union filtré sur zone\_id = '5' et from\_seq croissant.
+
+PostgreSQL utilise Recursive Union filtré sur zone\_id = '5' et from\_seq croissant. Il utilise 4 Index Scan par arête, sur \texttt{stations s1}, \texttt{stations s2}, \texttt{stations to} et \texttt{stations s}. De plus le sort externe aura coûté 12.8MB ce qui est coûteux.
 
 On a 800 accès DB pour Cypher 25, tandis que pour Cypher 5, 300k accès DB.
-Clairement la requête Cypher 25 est beaucoup plus efficace, mais aussi plus lisible.
+Non seulement la requête Cypher 25 est beaucoup plus efficace, mais aussi plus lisible. 
 
 \subsection{Plus courts chemins}
+\textit{Note : à partir de cette section des bornes ont dû être spécifiées notamment sur les requêtes équivalentes Cypher et SQL}
+
+
 On illustrera avec les plus courts chemins non pondérés entre Gare du Nord et Cergy le Haut.
 \subsubsection{Chemins non pondérés}
 En Cypher 5, avec shortestPath on obtient
@@ -658,13 +696,16 @@ RETURN
 
 En mettant le poids des arêtes à null, on effectue un Dijkstra sans poids, et donc un BFS.
 
-Cypher 5 utilise shortestPath $\rightarrow$ MultiNodeIndexSeek
-Cypher 25 utilise StatefulShortestPath $\rightarrow$ NodeIndexSeek
+Cypher 5 utilise shortestPath $\rightarrow$ MultiNodeIndexSeek.
+
+Cypher 25 utilise StatefulShortestPath $\rightarrow$ NodeIndexSeek.
 
 
-En regardant les plans, on voit que Cypher 5 utilise un BFS bidirectionnel car il regarde l'index du noeud de départ et d'arrivée alors que Cypher 25 utilise un BFS unidirectionnel, en regardant seulement l'index du noeud de départ.
+En regardant les plans, on voit que Cypher 5 utilise un BFS bidirectionnel car il regarde l'index du nœud de départ et d'arrivée alors que Cypher 25 utilise un BFS unidirectionnel, en regardant seulement l'index du nœud de départ.
 
-Le BFS bidirectionnel part des deux noeuds et s'arrête uniquement quand les deux chemins se rencontrent et l'unidirectionnel part d'un noeud puis l'étend jusqu'à trouver le noeud d'arrivée.
+Le BFS bidirectionnel part des deux nœuds et s'arrête uniquement quand les deux chemins se rencontrent et l'unidirectionnel part d'un nœud puis l'étend jusqu'à trouver le nœud d'arrivée.
+
+A cause de la borne supérieure donnée à la requête SQL, elle ne trouve pas de chemin possible. Le plan d'exécution indique que la requête continue même après avoir trouvé un chemin, le filtrage est tardif (création de 61k chemins puis filtrage) et le hash join est coûteux car il lui faut 3.5MB pour stocker la Worktable.
 
 Cypher 5 est plus efficace que 25 cette fois ci, mais GDS gagne sur tous les points.
 
@@ -706,8 +747,6 @@ RETURN
   [id IN nodeIds | gds.util.asNode(id).name] AS stations;
 \end{minted}
 
-Clairement GDS est meilleur.
-
 \subsubsection{Implémentation récursive en SQL}
 
 Plus court chemin en nombre de sauts (Gare du Nord → Cergy le Haut) :
@@ -748,10 +787,14 @@ LIMIT 1;
 \end{minted}
 Il faut fixer une profondeur maximale pour éviter l’explosion combinatoire.
 
+\subsubsection{Analyse des plans d'exécution}
+
+On remarque que la requête SQL ne fait pas un vrai Dijkstra. Elle fait un BFS sur tous les chemins puis trie les coûts. De même pour Cypher qui ne fait pas un vrai Dijkstra. C'est GDS qui donne en plus d'une meilleure implémentation de l'algorithme la meilleure complexité.
+
 \subsection{Implémentation d'algorithmes GDS en Cypher 25}
 L'objectif ici est de décrire des implémentations des algorithmes de GDS en Cypher 25. On verra que dans tous les cas, GDS l'emporte haut la main contre Cypher 25.
 \subsubsection{Single Source Shortest Path (SSSP)}
-L'algorihme SSSP détermine les plus courts chemins entre un noeud et les autres.
+L'algorihme SSSP détermine les plus courts chemins entre un nœud et les autres.
 
 En Cypher 25, on aurait
 \begin{minted}[linenos, frame=lines]{cypher}
@@ -813,7 +856,7 @@ RETURN
   [id IN nodeIds | gds.util.asNode(id).name] AS stations;
 \end{minted}
 \subsubsection{Similarité: Overlap et Jaccard}
-La similarité entre deux noeuds est définie comme telle :
+La similarité entre deux nœuds est définie comme telle :
 
 % Indice de Jaccard
 \begin{equation}
@@ -898,5 +941,24 @@ ORDER BY similarity DESC
 \end{minted}
 
 \section{Conclusion}
+
+Durant ce projet on a vu plusieurs différences entre GDS, Cypher 25, Cypher 5 et SQL : 
+\begin{enumerate}
+    \item \textbf{Cypher 25} domine sur : 
+        \begin{enumerate}
+            \item \textbf{Patterns avec contraintes} grâce à \texttt{allReduce} qui est compilé nativement dans l'opérateur \texttt{Repeat} ce qu'on a vu avec la propriété d'arête croissante.
+            \item \textbf{QPP} par rapport à Cypher 5 et SQL qui ont dû utiliser \texttt{UNION}
+            \item \textbf{Traversées avec sauts} notamment grâce au \textit{trail semantic} qui fait en sorte de ne pas passer deux fois par la même relation, ainsi qu'au filtrage pendant l'expansion, à l'instar de Cypher 5.
+        \end{enumerate}
+    Mais il reste en position de faiblesse notamment sur les \textbf{plus courts chemins non pondérés}, où il utilise un BFS unidirectionnel par rapport au bidirectionnel de Cypher 5, et également au niveau des \textbf{plus courts chemins pondérés} où il prend beaucoup de temps pour exécuter Dijkstra.
+    
+    \item \textbf{Cypher 5} est le meilleur au niveau des \textbf{plus courts chemins non pondérés} grâce à son BFS bidirectionnel qui fait le parcours en partant à la fois du nœud de départ et d'arrivée. Cypher 25 représente en quelque sorte une régression sur le BFS et c'est donc la raison pour laquelle il faudrait utiliser \texttt{shortestPath} de Cypher 5 pour les BFS voire même GDS. En revanche, il fait pâle figure face à Cypher 25 sur les \textbf{patterns complexes} comme la propriété d'arête croissante qui lui a fait faire un filtrage après l'expansion, mais aussi sur l'\textbf{expressivité} dont bénéficie Cypher, qui dispose nativement des QPP et \texttt{allReduce} par exemple.
+
+    \item \textbf{GDS} est le maître en la matière en ce qui concerne les \textbf{algorithmes de graphe}. De par la création d'une projection en mémoire, GDS peut appliquer toutes sortes d'algorithmes sur des graphes volumineux (plus courts chemins, Random Walk, Page Rank, etc.). La projection permet à GDS de multiplier les exécutions sans I/O. En revanche, il n'est pas le plus efficace quant aux requêtes simples comme le degree centrality = \texttt{COUNT\{(n)--{}\}}), qui nécessite une projection préalable, ce qui semble être disproportionné.
+
+    \item Quant à \textbf{SQL}, par le biais des multiples optimisations, il peut effectuer de multiples jointures et est étonnamment très efficace en ce qui concerne le Random Walk avec le \texttt{JOIN LATERAL}, qui lui différencie de Cypher car il ne possède pas de moyen de choisir un voisin aléatoire à chaque étape. On peut aussi remarquer sa performance avec les \textbf{window functions} que Cypher ne possède pas. Par contre, les faiblesses se montrent sur les \textbf{traversées de graphe avec patterns}, par exemple les QPP où il doit faire plusieurs \texttt{UNION}, la requête de propriété croissante qui est beaucoup plus lente que celle en Cypher 25. Egalement au niveau des \textbf{plus courts chemins} car il ne peut pas faire de Dijkstra pur, et la détection de cycles est coûteuse avec \texttt{WHERE NOT node\_id = ANY(path\_array)} tandis que Cypher dispose nativement du \textit{trail semantic}.
+\end{enumerate}
+
+La conclusion qu'on peut finalement dire est qu'il n'existe pas de solution universelle pour les graphes. Chaque technologie possède ses hauts et ses bas. Dans l'ensemble, l'idéal serait Cypher 25 la majorité du temps pour l'exploration, GDS pour les algorithmes avancés, SQL pour les agrégations et Cypher 5 pour les cas spécifiques de BFS.
 
 \end{document}
