@@ -6,6 +6,11 @@ Le projet a pour but de comparer Neo4j et PostgreSQL quant aux bases de données
 
 Cela est illustré par le tracé des lignes de train en Île-de-France.
 
+## Membres
+
+Abdorohmang Mathaui Yves  \
+Bu Eric
+
 ## Structure du dépôt
 
 ```bash
